@@ -2,17 +2,26 @@
 
 from __future__ import annotations
 
+import json
 import sqlite3
 from collections import defaultdict
 from datetime import date
 from pathlib import Path
 
-from .attribution import LogicalJobRef, attribute_jobdefs, rollup_attributed_runs
+from .attribution import (
+    LogicalJobRef,
+    StreamingStats,
+    attribute_jobdefs,
+    rollup_attributed_runs_from_disk,
+)
 from .config import (
     CALENDAR_END_YM,
     CALENDAR_START_YM,
     DATA_CENTERS,
     DB_PATH,
+    DEFAULT_CHUNK_SIZE,
+    RAW_RUNS_PATH,
+    STREAMING_STATS_PATH,
     FULL_COVERAGE_DCS,
     NONPROD_WINDOW_START,
     PROD_WINDOW_START,
@@ -34,13 +43,26 @@ def build_warehouse(
     db_path: Path = DB_PATH,
     schema_path: Path = SQL_SCHEMA_PATH,
     seed: int = SEED,
+    chunk_size: int = DEFAULT_CHUNK_SIZE,
+    raw_runs_path: Path | None = None,
+    stats_path: Path | None = None,
 ) -> dict[str, int]:
-    """Build the SQLite star schema database from scratch and return key table row counts."""
+    """Build the SQLite star schema database from scratch and return key table row counts.
+
+    Chunked disk-streaming ETL:
+      1. generate_dataset streams raw run events to raw_runs_path (NDJSON) as they are produced.
+      2. Raw runs are read back from disk in chunks of chunk_size rows, loaded into
+         stg_raw_run chunk-by-chunk, and aggregated by the canonical attribution module.
+    Only one chunk (<= chunk_size rows) is resident in memory at any time.
+    """
+    if chunk_size <= 0:
+        raise ValueError(f"chunk_size must be positive, got {chunk_size}")
+    raw_runs_path = Path(raw_runs_path) if raw_runs_path is not None else db_path.parent / RAW_RUNS_PATH.name
     db_path.parent.mkdir(parents=True, exist_ok=True)
     if db_path.exists():
         db_path.unlink()
 
-    dataset: SyntheticDataset = generate_dataset(seed=seed)
+    dataset: SyntheticDataset = generate_dataset(seed=seed, raw_runs_path=raw_runs_path)
 
     # Canonical attribution shared across bridge_jobdef, snapshot, and monthly facts
     logical_refs = [
@@ -54,14 +76,79 @@ def build_warehouse(
         for j in dataset.jobs
     ]
     attributed_jobdefs = attribute_jobdefs(logical_refs, dataset.raw_jobdefs)
-    snapshot_rows, monthly_rows = rollup_attributed_runs(
+    # The connection is opened before streaming so raw chunks can be staged into SQLite.
+    conn = sqlite3.connect(db_path)
+    conn.execute("PRAGMA foreign_keys = ON;")
+    conn.executescript(schema_path.read_text(encoding="utf-8"))
+
+    # Parent rows must exist before raw runs are staged (stg_raw_run.jobdef_id -> bridge_jobdef).
+    with conn:
+        conn.executemany(
+            """
+            INSERT INTO dim_job (
+                job_key, env, data_center, platform, domain, folder, job_name,
+                instance_count, dummy_instance_count, is_cyclic_endcap,
+                is_protected_gate, is_divested_unit, owner_team,
+                last_modified_date, last_ordered_date, owner_signoff_status
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            [
+                (
+                    j.job_key, j.env, j.data_center, j.platform, j.domain, j.folder, j.job_name,
+                    j.instance_count, j.dummy_instance_count, j.is_cyclic_endcap,
+                    j.is_protected_gate, j.is_divested_unit, j.owner_team,
+                    j.last_modified_date, j.last_ordered_date, j.owner_signoff_status,
+                )
+                for j in dataset.jobs
+            ],
+        )
+        conn.executemany(
+            """
+            INSERT INTO bridge_jobdef (
+                jobdef_id, job_key, match_type, raw_env, raw_data_center,
+                raw_folder, raw_job_name, version_num
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            [
+                (
+                    a.jobdef_id, a.job_key, a.match_type, a.raw_env,
+                    a.raw_data_center, a.raw_folder, a.raw_job_name, a.version_num,
+                )
+                for a in attributed_jobdefs
+            ],
+        )
+
+    seq = 0
+
+    def stage_chunk(chunk) -> int:
+        nonlocal seq
+        rows = []
+        for ev in chunk:
+            seq += 1
+            rows.append((seq, ev.jobdef_id, ev.run_date.isoformat(), ev.run_count))
+        with conn:
+            conn.executemany(
+                "INSERT INTO stg_raw_run (raw_run_seq, jobdef_id, run_date, run_count) VALUES (?, ?, ?, ?)",
+                rows,
+            )
+        return len(rows)
+
+    snapshot_rows, monthly_rows, stream_stats = rollup_attributed_runs_from_disk(
+        raw_runs_path=raw_runs_path,
         logical_jobs=logical_refs,
         attributed_jobdefs=attributed_jobdefs,
-        raw_runs=dataset.raw_runs,
         prod_window_start=PROD_WINDOW_START,
         nonprod_window_start=NONPROD_WINDOW_START,
         snapshot_date=SNAPSHOT_DATE,
+        chunk_size=chunk_size,
+        staging_loader=stage_chunk,
     )
+    if stream_stats.raw_events_read != dataset.raw_run_count:
+        raise RuntimeError(
+            f"Raw run stream mismatch: generated {dataset.raw_run_count}, read {stream_stats.raw_events_read}"
+        )
+    stats_out = Path(stats_path) if stats_path is not None else db_path.parent / "streaming_stats.json"
+    stats_out.write_text(json.dumps(stream_stats.__dict__, indent=2) + "\n", encoding="utf-8")
 
     dim_month_rows = generate_dim_month_rows(
         start_ym=CALENDAR_START_YM,
@@ -105,49 +192,9 @@ def build_warehouse(
             )
         )
 
-    conn = sqlite3.connect(db_path)
     try:
-        conn.execute("PRAGMA foreign_keys = ON;")
-        schema_sql = schema_path.read_text(encoding="utf-8")
-        conn.executescript(schema_sql)
 
         with conn:
-            conn.executemany(
-                """
-                INSERT INTO dim_job (
-                    job_key, env, data_center, platform, domain, folder, job_name,
-                    instance_count, dummy_instance_count, is_cyclic_endcap,
-                    is_protected_gate, is_divested_unit, owner_team,
-                    last_modified_date, last_ordered_date, owner_signoff_status
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-                """,
-                [
-                    (
-                        j.job_key, j.env, j.data_center, j.platform, j.domain, j.folder, j.job_name,
-                        j.instance_count, j.dummy_instance_count, j.is_cyclic_endcap,
-                        j.is_protected_gate, j.is_divested_unit, j.owner_team,
-                        j.last_modified_date, j.last_ordered_date, j.owner_signoff_status,
-                    )
-                    for j in dataset.jobs
-                ],
-            )
-
-            conn.executemany(
-                """
-                INSERT INTO bridge_jobdef (
-                    jobdef_id, job_key, match_type, raw_env, raw_data_center,
-                    raw_folder, raw_job_name, version_num
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
-                """,
-                [
-                    (
-                        a.jobdef_id, a.job_key, a.match_type, a.raw_env,
-                        a.raw_data_center, a.raw_folder, a.raw_job_name, a.version_num,
-                    )
-                    for a in attributed_jobdefs
-                ],
-            )
-
             conn.executemany(
                 """
                 INSERT INTO dim_month (
@@ -283,6 +330,7 @@ def build_warehouse(
             "fact_job_run_monthly",
             "fact_job_assessment",
             "fact_ops_ticket_island",
+            "stg_raw_run",
         ):
             counts[tbl] = conn.execute(f"SELECT COUNT(*) FROM {tbl}").fetchone()[0]
         return counts

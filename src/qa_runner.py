@@ -13,13 +13,22 @@ Validates:
 
 from __future__ import annotations
 
+import json
 import re
 import sqlite3
 import sys
 from dataclasses import dataclass
 from pathlib import Path
 
-from .config import DB_PATH, SQL_SCHEMA_PATH
+from .config import (
+    DASHBOARD_HTML_PATH,
+    DB_PATH,
+    FACTS_CONTRACT_PATH,
+    RAW_RUNS_PATH,
+    README_PATH,
+    SQL_SCHEMA_PATH,
+    STREAMING_STATS_PATH,
+)
 
 
 @dataclass(frozen=True)
@@ -39,6 +48,7 @@ RELATIONSHIP_CONTRACTS = (
     ("fact_job_run_monthly", "job_key", "dim_job", "job_key", "M:1", False, None),
     ("fact_job_run_monthly", "month_key", "dim_month", "month_key", "M:1", False, None),
     ("fact_job_assessment", "job_key", "dim_job", "job_key", "1:1 per rules_version", False, 1),
+    ("stg_raw_run", "jobdef_id", "bridge_jobdef", "jobdef_id", "M:1", False, None),
 )
 
 
@@ -236,11 +246,99 @@ def run_qa_suite(
     finally:
         conn.close()
 
+    results.extend(check_chunked_streaming(db_path))
     return results
 
 
+FACT_TABLES_FOR_COMPARE = (
+    "dim_job", "bridge_jobdef", "dim_month", "dim_condition_coverage", "bridge_job_condition",
+    "dim_erp_chain_map", "fact_job_activity_snapshot", "fact_job_run_monthly",
+    "fact_job_assessment", "fact_ops_ticket_island", "stg_raw_run",
+)
+
+
+def warehouse_fingerprint(db_path: Path) -> dict[str, str]:
+    """SHA-256 of every table's rows (ordered) — exact content identity across builds."""
+    import hashlib
+
+    conn = sqlite3.connect(db_path)
+    try:
+        out = {}
+        for tbl in FACT_TABLES_FOR_COMPARE:
+            h = hashlib.sha256()
+            for row in conn.execute(f"SELECT * FROM {tbl} ORDER BY rowid"):
+                h.update(repr(row).encode("utf-8"))
+                h.update(b"\n")
+            out[tbl] = h.hexdigest()
+        return out
+    finally:
+        conn.close()
+
+
+def check_chunked_streaming(db_path: Path = DB_PATH) -> list[QACheckResult]:
+    """Prove chunked disk-streaming ETL: raw file on disk, bounded chunk buffer,
+    and byte-for-byte identical warehouse content for chunk_size 250 vs 5,000 vs 1,000,000."""
+    import tempfile
+
+    from .warehouse import build_warehouse
+
+    results: list[QACheckResult] = []
+    raw_path = Path(db_path).parent / "raw_runs.ndjson"
+    stats_path = Path(db_path).parent / "streaming_stats.json"
+    raw_lines = 0
+    if raw_path.exists():
+        with raw_path.open("r", encoding="utf-8") as fh:
+            raw_lines = sum(1 for line in fh if line.strip())
+    conn = sqlite3.connect(db_path)
+    try:
+        staged = conn.execute("SELECT COUNT(*) FROM stg_raw_run").fetchone()[0]
+    finally:
+        conn.close()
+    stats = json.loads(stats_path.read_text(encoding="utf-8")) if stats_path.exists() else {}
+    results.append(QACheckResult(
+        name="streaming_raw_runs_on_disk",
+        passed=raw_lines > 0 and raw_lines == staged and stats.get("raw_events_read") == raw_lines,
+        detail=f"raw_file={raw_path.name} lines={raw_lines}, stg_raw_run rows={staged}, stats.raw_events_read={stats.get('raw_events_read')}",
+    ))
+
+    with tempfile.TemporaryDirectory() as tmp:
+        base = warehouse_fingerprint(db_path)
+        summaries = []
+        all_identical = True
+        bounded = True
+        for cs in (250, 5000, 1_000_000):
+            d = Path(tmp) / f"cs{cs}"
+            d.mkdir()
+            build_warehouse(db_path=d / "dw.sqlite", chunk_size=cs, raw_runs_path=d / "raw_runs.ndjson")
+            fp = warehouse_fingerprint(d / "dw.sqlite")
+            st = json.loads((d / "streaming_stats.json").read_text(encoding="utf-8"))
+            same_raw = (d / "raw_runs.ndjson").read_bytes() == raw_path.read_bytes() if raw_path.exists() else False
+            identical = fp == base and same_raw
+            all_identical = all_identical and identical
+            bounded = bounded and st["max_chunk_rows"] <= cs and st["max_chunk_rows"] <= st["raw_events_read"]
+            summaries.append(f"cs={cs}: identical={identical}, chunks={st['chunks_read']}, max_chunk_rows={st['max_chunk_rows']}")
+    results.append(QACheckResult(
+        name="streaming_chunk_size_invariance",
+        passed=all_identical,
+        detail="; ".join(summaries),
+    ))
+    results.append(QACheckResult(
+        name="streaming_chunk_buffer_bounded",
+        passed=bounded and bool(stats) and stats.get("max_chunk_rows", 0) <= stats.get("chunk_size", -1),
+        detail=f"default build chunk_size={stats.get('chunk_size')}, max_chunk_rows={stats.get('max_chunk_rows')}; all rebuilt chunk buffers <= chunk_size: {bounded}",
+    ))
+    return results
+
+
+def run_claims_audit(**kwargs) -> list[QACheckResult]:
+    from .facts_contract import audit_claims
+
+    return [QACheckResult(name=n, passed=ok, detail=d) for n, ok, d in audit_claims(**kwargs)]
+
+
+
 def main() -> int:
-    results = run_qa_suite()
+    results = run_qa_suite() + run_claims_audit()
     passed_count = sum(1 for r in results if r.passed)
     print(f"=== Northstar DW Automated QA Suite ({passed_count}/{len(results)} PASS) ===")
     for r in results:

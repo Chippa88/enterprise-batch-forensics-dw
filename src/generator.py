@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+import json
 import random
 from dataclasses import dataclass
 from datetime import date, timedelta
+from pathlib import Path
 
 from .attribution import LogicalJobRef, RawJobDef, RawRunEvent
 from .config import (
@@ -72,7 +74,8 @@ class OpsTicket:
 class SyntheticDataset:
     jobs: list[SyntheticJob]
     raw_jobdefs: list[RawJobDef]
-    raw_runs: list[RawRunEvent]
+    raw_run_file: Path | None
+    raw_run_count: int
     conditions: list[ConditionEdge]
     erp_chains: list[ErpChainMapping]
     ops_tickets: list[OpsTicket]
@@ -82,8 +85,45 @@ def _pick_date_before(rng: random.Random, ref: date, min_days: int, max_days: in
     return (ref - timedelta(days=rng.randint(min_days, max_days))).isoformat()
 
 
-def generate_dataset(seed: int = SEED) -> SyntheticDataset:
-    """Generate a reproducible ~1,600-job, ~3,000-jobdef synthetic Northstar dataset."""
+class NdjsonRunSink:
+    """Incremental NDJSON writer for raw run events (never holds the full run list)."""
+
+    def __init__(self, path: Path, flush_every: int = 1000) -> None:
+        self.path = Path(path)
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        self._fh = self.path.open("w", encoding="utf-8", newline="\n")
+        self._buf: list[str] = []
+        self._flush_every = flush_every
+        self.count = 0
+
+    def write(self, ev: RawRunEvent) -> None:
+        self._buf.append(
+            json.dumps(
+                {"jobdef_id": ev.jobdef_id, "run_date": ev.run_date.isoformat(), "run_count": ev.run_count},
+                separators=(",", ":"),
+            )
+            + "\n"
+        )
+        self.count += 1
+        if len(self._buf) >= self._flush_every:
+            self._fh.writelines(self._buf)
+            self._buf.clear()
+
+    def close(self) -> None:
+        if self._buf:
+            self._fh.writelines(self._buf)
+            self._buf.clear()
+        self._fh.close()
+
+
+def generate_dataset(seed: int = SEED, raw_runs_path: Path | None = None) -> SyntheticDataset:
+    """Generate a reproducible ~1,600-job, ~3,000-jobdef synthetic Northstar dataset.
+
+    Raw run events are streamed straight to raw_runs_path as NDJSON (one event per line,
+    written incrementally) and are never materialized as a list in memory. When
+    raw_runs_path is None the run events are still generated (RNG sequence preserved)
+    but discarded.
+    """
     rng = random.Random(seed)
     dc_list = list(DATA_CENTERS)
     generic_sorted = sorted(GENERIC_JOB_NAMES)
@@ -450,9 +490,16 @@ def generate_dataset(seed: int = SEED) -> SyntheticDataset:
         next_jd_id += 1
 
     # ------------------------------------------------------------------
+    def emit(ev: RawRunEvent) -> None:
+        nonlocal raw_run_count
+        raw_run_count += 1
+        if sink is not None:
+            sink.write(ev)
+
     # Raw Run Events (including snapshot-day and out-of-window noise to verify filtering)
     # ------------------------------------------------------------------
-    raw_runs: list[RawRunEvent] = []
+    sink = NdjsonRunSink(raw_runs_path) if raw_runs_path is not None else None
+    raw_run_count = 0
     last_complete = SNAPSHOT_DATE - timedelta(days=1)
 
     # Helper to iterate every day in [start, end]
@@ -481,18 +528,18 @@ def generate_dataset(seed: int = SEED) -> SyntheticDataset:
                 base = int(expected)
                 cnt = base + (1 if rng.random() < (expected - base) else 0)
                 if cnt > 0:
-                    raw_runs.append(RawRunEvent(jobdef_id=rng.choice(jds), run_date=d, run_count=cnt))
+                    emit(RawRunEvent(jobdef_id=rng.choice(jds), run_date=d, run_count=cnt))
             # Inject snapshot-day event that MUST be excluded by complete-day coverage filter
-            raw_runs.append(RawRunEvent(jobdef_id=jds[0], run_date=SNAPSHOT_DATE, run_count=3))
+            emit(RawRunEvent(jobdef_id=jds[0], run_date=SNAPSHOT_DATE, run_count=3))
             # Inject out-of-window (NONE coverage month 2025-10) event that MUST be excluded
-            raw_runs.append(RawRunEvent(jobdef_id=jds[0], run_date=date(2025, 10, 20), run_count=2))
+            emit(RawRunEvent(jobdef_id=jds[0], run_date=date(2025, 10, 20), run_count=2))
 
         elif job.cohort == "cyclic_active":
             days_seq = prod_days if job.env == "PROD" else nonprod_days
             # Runs regularly including in the last 30 days
             for d in days_seq[-90:]:
                 if rng.random() < 0.75:
-                    raw_runs.append(RawRunEvent(jobdef_id=rng.choice(jds), run_date=d, run_count=rng.randint(1, 3)))
+                    emit(RawRunEvent(jobdef_id=rng.choice(jds), run_date=d, run_count=rng.randint(1, 3)))
 
         elif job.cohort == "cyclic_stalled":
             days_seq = prod_days if job.env == "PROD" else nonprod_days
@@ -501,17 +548,20 @@ def generate_dataset(seed: int = SEED) -> SyntheticDataset:
             early_days = [d for d in days_seq if d < cutoff_30]
             if early_days:
                 for d in rng.sample(early_days, min(len(early_days), rng.randint(5, 18))):
-                    raw_runs.append(RawRunEvent(jobdef_id=rng.choice(jds), run_date=d, run_count=rng.randint(1, 2)))
+                    emit(RawRunEvent(jobdef_id=rng.choice(jds), run_date=d, run_count=rng.randint(1, 2)))
 
         elif job.cohort in ("generic_active", "retain_active"):
             days_seq = prod_days if job.env == "PROD" else nonprod_days
             sample_n = rng.randint(15, min(len(days_seq), 95))
             for d in rng.sample(days_seq, sample_n):
-                raw_runs.append(RawRunEvent(jobdef_id=rng.choice(jds), run_date=d, run_count=rng.randint(1, 4)))
+                emit(RawRunEvent(jobdef_id=rng.choice(jds), run_date=d, run_count=rng.randint(1, 4)))
 
     # Add some run events on UNMAPPED jobdefs (must be ignored by canonical attribution)
     for jd_id in unmapped_jd_ids[:40]:
-        raw_runs.append(RawRunEvent(jobdef_id=jd_id, run_date=date(2026, 9, 15), run_count=5))
+        emit(RawRunEvent(jobdef_id=jd_id, run_date=date(2026, 9, 15), run_count=5))
+
+    if sink is not None:
+        sink.close()
 
     # ------------------------------------------------------------------
     # Directed Condition Dependencies (bridge_job_condition)
@@ -608,7 +658,8 @@ def generate_dataset(seed: int = SEED) -> SyntheticDataset:
     return SyntheticDataset(
         jobs=jobs,
         raw_jobdefs=raw_jobdefs,
-        raw_runs=raw_runs,
+        raw_run_file=Path(raw_runs_path) if raw_runs_path is not None else None,
+        raw_run_count=raw_run_count,
         conditions=conditions,
         erp_chains=erp_chains,
         ops_tickets=ops_tickets,

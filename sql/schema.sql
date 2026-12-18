@@ -146,6 +146,17 @@ CREATE TABLE fact_ops_ticket_island (
     summary                TEXT NOT NULL
 );
 
+-- Raw landing/staging table: raw execution-run events loaded from data/raw_runs.ndjson
+-- in fixed-size chunks BEFORE canonical attribution (includes snapshot-day,
+-- out-of-window, and unmapped-jobdef events that the facts later exclude).
+-- GRAIN: 1 row per raw execution-run event as emitted by the synthetic generator (pre-attribution)
+CREATE TABLE stg_raw_run (
+    raw_run_seq            INTEGER PRIMARY KEY,
+    jobdef_id              INTEGER NOT NULL REFERENCES bridge_jobdef(jobdef_id),
+    run_date               TEXT NOT NULL,
+    run_count              INTEGER NOT NULL CHECK (run_count >= 0)
+);
+
 -- ============================================================================
 -- INDEXES
 -- ============================================================================

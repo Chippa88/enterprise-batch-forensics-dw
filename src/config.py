@@ -82,3 +82,13 @@ CYCLIC_ENDCAP_NAMES = (
     "CYC_END_CAP",
     "CYC_WINDOW_GUARD",
 )
+
+# Chunked disk-streaming ETL: raw run events are streamed to NDJSON on disk and
+# ingested/aggregated in fixed-size chunks (bounded RAM).
+RAW_RUNS_PATH = DATA_DIR / "raw_runs.ndjson"
+DEFAULT_CHUNK_SIZE = 5000
+STREAMING_STATS_PATH = DATA_DIR / "streaming_stats.json"
+
+# Single JSON fact contract (authoritative headline metrics).
+FACTS_CONTRACT_PATH = PROJECT_ROOT / "facts_contract.json"
+README_PATH = PROJECT_ROOT / "README.md"

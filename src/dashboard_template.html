@@ -111,7 +111,7 @@
     </div>
     <div class="meta-badges" id="meta-badges"></div>
   </header>
-  <section class="kpi-grid" id="kpi-grid"></section>
+  <section class="kpi-grid" id="kpi-grid">__KPI_CARDS__</section>
   <section class="grid-2">
     <div class="card">
       <div class="card-head">
@@ -145,7 +145,13 @@
       <div id="trend-callout" class="callout"></div>
     </div>
   </section>
-  <section class="qa-strip" id="qa-strip"></section>
+  <section class="qa-strip" id="qa-strip">__QA_CARDS__</section>
+
+  <details class="card" id="facts-ledger" style="margin-bottom:20px;">
+    <summary style="cursor:pointer;font-weight:700;">Headline metrics ledger &mdash; rendered from <code>facts_contract.json</code> and verified by the claims-audit gate</summary>
+    <div class="table-wrap" style="margin-top:12px;"><table><thead><tr><th>Metric</th><th>Value</th><th>Contract key</th></tr></thead>
+    <tbody>__FACTS_LEDGER__</tbody></table></div>
+  </details>
   <section class="card">
     <div class="card-head">
       <div>
@@ -199,30 +205,31 @@
   </footer>
 </div>
 <script id="northstar-data" type="application/json">__PAYLOAD_JSON__</script>
+<script id="facts-contract" type="application/json">__FACTS_CONTRACT_JSON__</script>
 <script>
 (function() {
   var DATA = JSON.parse(document.getElementById("northstar-data").textContent);
+  var FM = JSON.parse(document.getElementById("facts-contract").textContent).metrics;
   function fmt(n) { return Number(n).toLocaleString("en-US"); }
-  var qaPassed = DATA.qa_checks.filter(function(c) { return c.passed; }).length;
-  var qaTotal = DATA.qa_checks.length;
+  var qaPassed = FM["qa.passed"];
+  var qaTotal = FM["qa.total"];
   document.getElementById("meta-badges").innerHTML =
     '<span class="badge">Snapshot: ' + DATA.meta.snapshot_date + '</span>' +
     '<span class="badge">Rules: ' + DATA.meta.rules_version + '</span>' +
     '<span class="badge ok">QA Suite: ' + qaPassed + '/' + qaTotal + ' PASS</span>' +
-    '<span class="badge ok">Recon Drift: 0</span>';
-  var d = DATA.dispositions;
+    '<span class="badge ok">Recon Drift: ' + FM["reconciliation.discrepancies"] + '</span>';
   var kpis = [
-    { label: "Logical Jobs", value: fmt(DATA.meta.total_jobs), sub: fmt(DATA.meta.total_jobdefs) + " versioned defs", cls: "primary" },
-    { label: "Ready to Decommission", value: fmt(d.READY_TO_DECOMMISSION || 0), sub: "All 7 gates PASS", cls: "pass" },
-    { label: "Hold (Incomplete Evidence)", value: fmt(d.HOLD_INCOMPLETE_EVIDENCE || 0), sub: "0 FAIL, >=1 UNKNOWN", cls: "warn" },
-    { label: "Retain", value: fmt(d.RETAIN || 0), sub: ">=1 gate FAIL", cls: "" },
-    { label: "Stalled Cyclic Review", value: fmt(d.REVIEW_STALLED_CYCLIC || 0), sub: fmt(d.IGNORE_STRUCTURAL_ENDCAP || 0) + " active structural ignored", cls: "warn" },
-    { label: "Unmapped / Guarded Defs", value: fmt(DATA.attribution.UNMAPPED || 0), sub: fmt(DATA.attribution.UNIQUE_NAME_ORPHAN || 0) + " unique-name orphans", cls: "" }
+    { label: "Logical Jobs", key: "row_counts.dim_job", value: fmt(FM["row_counts.dim_job"]), sub: fmt(FM["row_counts.bridge_jobdef"]) + " versioned defs", cls: "primary" },
+    { label: "Ready to Decommission", key: "dispositions.READY_TO_DECOMMISSION", value: fmt(FM["dispositions.READY_TO_DECOMMISSION"]), sub: "All 7 gates PASS", cls: "pass" },
+    { label: "Hold (Incomplete Evidence)", key: "dispositions.HOLD_INCOMPLETE_EVIDENCE", value: fmt(FM["dispositions.HOLD_INCOMPLETE_EVIDENCE"]), sub: "0 FAIL, >=1 UNKNOWN", cls: "warn" },
+    { label: "Retain", key: "dispositions.RETAIN", value: fmt(FM["dispositions.RETAIN"]), sub: ">=1 gate FAIL", cls: "" },
+    { label: "Stalled Cyclic Review", key: "dispositions.REVIEW_STALLED_CYCLIC", value: fmt(FM["dispositions.REVIEW_STALLED_CYCLIC"]), sub: fmt(FM["dispositions.IGNORE_STRUCTURAL_ENDCAP"]) + " active structural ignored", cls: "warn" },
+    { label: "Unmapped / Guarded Defs", key: "attribution.UNMAPPED", value: fmt(FM["attribution.UNMAPPED"]), sub: fmt(FM["attribution.UNIQUE_NAME_ORPHAN"]) + " unique-name orphans", cls: "" }
   ];
   document.getElementById("kpi-grid").innerHTML = kpis.map(function(k) {
-    return '<div class="kpi ' + k.cls + '"><div class="kpi-label">' + k.label + '</div><div class="kpi-value">' + k.value + '</div><div class="kpi-sub">' + k.sub + '</div></div>';
+    return '<div class="kpi ' + k.cls + '"><div class="kpi-label">' + k.label + '</div><div class="kpi-value" data-fact="' + k.key + '">' + k.value + '</div><div class="kpi-sub">' + k.sub + '</div></div>';
   }).join("");
-  var totalJobs = DATA.meta.total_jobs;
+  var totalJobs = FM["row_counts.dim_job"];
   document.getElementById("gate-list").innerHTML = DATA.gates_funnel.map(function(g) {
     var pPct = (g.pass / totalJobs * 100).toFixed(2);
     var uPct = (g.unknown / totalJobs * 100).toFixed(2);
