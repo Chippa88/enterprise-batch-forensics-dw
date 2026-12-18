@@ -1,0 +1,421 @@
+ticket_id,job_name,ticket_type,status,opened_date,summary
+INC-20260001,LEGACY_UNMATCHED_JOB_009,INCIDENT,OPEN,2026-09-12,Batch SLA warning during overnight retail close
+CHG-20260002,NS_FIN_00597,CHANGE,IN_PROGRESS,2026-08-16,Requested schedule hold for seasonal promo freeze
+CHG-20260003,LWH_BATCH_0116,PROBLEM,RESOLVED,2026-06-13,Transient file arrival delay from regional DC
+CHG-20260004,NS_WAR_00005,SERVICE_REQ,CLOSED,2026-07-08,Decommission readiness review inquiry
+INC-20260005,NS_STO_01033,INCIDENT,OPEN,2026-07-29,Post-patching restart verification
+CHG-20260006,NS_WAR_01127,CHANGE,IN_PROGRESS,2026-09-01,Batch SLA warning during overnight retail close
+CHG-20260007,CYC_END_CAP,PROBLEM,RESOLVED,2026-01-30,Requested schedule hold for seasonal promo freeze
+CHG-20260008,LEGACY_UNMATCHED_JOB_012,SERVICE_REQ,CLOSED,2026-03-21,Transient file arrival delay from regional DC
+INC-20260009,NS_WAR_01169,INCIDENT,OPEN,2025-12-23,Decommission readiness review inquiry
+CHG-20260010,NS_WAR_01229,CHANGE,IN_PROGRESS,2026-08-06,Post-patching restart verification
+CHG-20260011,NS_WAR_00215,PROBLEM,RESOLVED,2026-08-09,Batch SLA warning during overnight retail close
+CHG-20260012,NS_FIN_00669,SERVICE_REQ,CLOSED,2025-12-21,Requested schedule hold for seasonal promo freeze
+INC-20260013,NS_STO_00943,INCIDENT,OPEN,2026-11-24,Transient file arrival delay from regional DC
+CHG-20260014,NS_MER_01284,CHANGE,IN_PROGRESS,2026-08-17,Decommission readiness review inquiry
+CHG-20260015,NS_ECO_01198,PROBLEM,RESOLVED,2026-02-03,Post-patching restart verification
+CHG-20260016,LEGACY_UNMATCHED_JOB_008,SERVICE_REQ,CLOSED,2026-07-03,Batch SLA warning during overnight retail close
+INC-20260017,NS_SUP_00812,INCIDENT,OPEN,2026-05-21,Requested schedule hold for seasonal promo freeze
+CHG-20260018,NS_SUP_00452,CHANGE,IN_PROGRESS,2026-09-13,Transient file arrival delay from regional DC
+CHG-20260019,NS_SUP_00794,PROBLEM,RESOLVED,2026-10-12,Decommission readiness review inquiry
+CHG-20260020,NS_ECO_01024,SERVICE_REQ,CLOSED,2026-07-16,Post-patching restart verification
+INC-20260021,NS_SUP_00302,INCIDENT,OPEN,2026-06-10,Batch SLA warning during overnight retail close
+CHG-20260022,NS_FIN_00693,CHANGE,IN_PROGRESS,2026-11-14,Requested schedule hold for seasonal promo freeze
+CHG-20260023,LWH_BATCH_0077,PROBLEM,RESOLVED,2026-01-21,Transient file arrival delay from regional DC
+CHG-20260024,NS_STO_00193,SERVICE_REQ,CLOSED,2026-05-14,Decommission readiness review inquiry
+INC-20260025,LWH_BATCH_0077,INCIDENT,OPEN,2026-03-08,Post-patching restart verification
+CHG-20260026,NS_SUP_00638,CHANGE,IN_PROGRESS,2026-06-11,Batch SLA warning during overnight retail close
+CHG-20260027,LEGACY_UNMATCHED_JOB_030,PROBLEM,RESOLVED,2026-07-28,Requested schedule hold for seasonal promo freeze
+CHG-20260028,LEGACY_UNMATCHED_JOB_031,SERVICE_REQ,CLOSED,2026-10-26,Transient file arrival delay from regional DC
+INC-20260029,NS_SUP_01148,INCIDENT,OPEN,2026-01-08,Decommission readiness review inquiry
+CHG-20260030,LEGACY_UNMATCHED_JOB_005,CHANGE,IN_PROGRESS,2026-02-27,Post-patching restart verification
+CHG-20260031,NS_FIN_00063,PROBLEM,RESOLVED,2026-04-08,Batch SLA warning during overnight retail close
+CHG-20260032,NS_FIN_00663,SERVICE_REQ,CLOSED,2026-10-20,Requested schedule hold for seasonal promo freeze
+INC-20260033,NS_STO_01237,INCIDENT,OPEN,2026-04-07,Transient file arrival delay from regional DC
+CHG-20260034,NS_ECO_00214,CHANGE,IN_PROGRESS,2026-01-27,Decommission readiness review inquiry
+CHG-20260035,NS_FIN_00999,PROBLEM,RESOLVED,2026-04-08,Post-patching restart verification
+CHG-20260036,NS_SUP_00122,SERVICE_REQ,CLOSED,2026-05-31,Batch SLA warning during overnight retail close
+INC-20260037,CYC_WINDOW_GUARD,INCIDENT,OPEN,2026-04-08,Requested schedule hold for seasonal promo freeze
+CHG-20260038,NS_FIN_01083,CHANGE,IN_PROGRESS,2026-02-11,Transient file arrival delay from regional DC
+CHG-20260039,NS_ECO_00280,PROBLEM,RESOLVED,2026-05-02,Decommission readiness review inquiry
+CHG-20260040,NS_WAR_01007,SERVICE_REQ,CLOSED,2025-12-27,Post-patching restart verification
+INC-20260041,NS_MER_00678,INCIDENT,OPEN,2026-07-28,Batch SLA warning during overnight retail close
+CHG-20260042,NS_FIN_00879,CHANGE,IN_PROGRESS,2026-07-26,Requested schedule hold for seasonal promo freeze
+CHG-20260043,NS_FIN_00351,PROBLEM,RESOLVED,2026-01-07,Transient file arrival delay from regional DC
+CHG-20260044,LEGACY_UNMATCHED_JOB_049,SERVICE_REQ,CLOSED,2026-12-11,Decommission readiness review inquiry
+INC-20260045,NS_WAR_01103,INCIDENT,OPEN,2026-10-29,Post-patching restart verification
+CHG-20260046,NS_FIN_00093,CHANGE,IN_PROGRESS,2026-03-20,Batch SLA warning during overnight retail close
+CHG-20260047,NS_STO_00739,PROBLEM,RESOLVED,2026-10-07,Requested schedule hold for seasonal promo freeze
+CHG-20260048,NS_STO_00727,SERVICE_REQ,CLOSED,2026-05-26,Transient file arrival delay from regional DC
+INC-20260049,NS_SUP_00746,INCIDENT,OPEN,2026-03-17,Decommission readiness review inquiry
+CHG-20260050,NS_FIN_00477,CHANGE,IN_PROGRESS,2026-02-15,Post-patching restart verification
+CHG-20260051,LEGACY_UNMATCHED_JOB_019,PROBLEM,RESOLVED,2026-03-21,Batch SLA warning during overnight retail close
+CHG-20260052,LEGACY_UNMATCHED_JOB_006,SERVICE_REQ,CLOSED,2026-08-20,Requested schedule hold for seasonal promo freeze
+INC-20260053,NS_SUP_00998,INCIDENT,OPEN,2026-10-22,Transient file arrival delay from regional DC
+CHG-20260054,NS_WAR_00215,CHANGE,IN_PROGRESS,2026-08-16,Decommission readiness review inquiry
+CHG-20260055,NS_WAR_00095,PROBLEM,RESOLVED,2026-10-17,Post-patching restart verification
+CHG-20260056,NS_STO_00193,SERVICE_REQ,CLOSED,2026-07-04,Batch SLA warning during overnight retail close
+INC-20260057,NS_WAR_01127,INCIDENT,OPEN,2026-02-04,Requested schedule hold for seasonal promo freeze
+CHG-20260058,NS_STO_00043,CHANGE,IN_PROGRESS,2026-02-13,Transient file arrival delay from regional DC
+CHG-20260059,NS_SUP_00818,PROBLEM,RESOLVED,2026-03-09,Decommission readiness review inquiry
+CHG-20260060,NS_SUP_00302,SERVICE_REQ,CLOSED,2026-11-11,Post-patching restart verification
+INC-20260061,NS_STO_00925,INCIDENT,OPEN,2026-07-11,Batch SLA warning during overnight retail close
+CHG-20260062,NS_WAR_01229,CHANGE,IN_PROGRESS,2026-11-05,Requested schedule hold for seasonal promo freeze
+CHG-20260063,NS_STO_00529,PROBLEM,RESOLVED,2026-06-11,Transient file arrival delay from regional DC
+CHG-20260064,LEGACY_UNMATCHED_JOB_005,SERVICE_REQ,CLOSED,2026-04-17,Decommission readiness review inquiry
+INC-20260065,NS_ECO_00286,INCIDENT,OPEN,2026-08-21,Post-patching restart verification
+CHG-20260066,LEGACY_UNMATCHED_JOB_018,CHANGE,IN_PROGRESS,2026-09-11,Batch SLA warning during overnight retail close
+CHG-20260067,LEGACY_UNMATCHED_JOB_005,PROBLEM,RESOLVED,2026-08-19,Requested schedule hold for seasonal promo freeze
+CHG-20260068,LEGACY_UNMATCHED_JOB_017,SERVICE_REQ,CLOSED,2026-04-08,Transient file arrival delay from regional DC
+INC-20260069,NS_SUP_00818,INCIDENT,OPEN,2026-05-31,Decommission readiness review inquiry
+CHG-20260070,NS_MER_00762,CHANGE,IN_PROGRESS,2026-09-26,Post-patching restart verification
+CHG-20260071,LEGACY_UNMATCHED_JOB_026,PROBLEM,RESOLVED,2026-09-24,Batch SLA warning during overnight retail close
+CHG-20260072,NS_STO_01093,SERVICE_REQ,CLOSED,2026-03-10,Requested schedule hold for seasonal promo freeze
+INC-20260073,NS_MER_00678,INCIDENT,OPEN,2026-05-18,Transient file arrival delay from regional DC
+CHG-20260074,NS_SUP_01040,CHANGE,IN_PROGRESS,2026-02-19,Decommission readiness review inquiry
+CHG-20260075,NS_STO_00895,PROBLEM,RESOLVED,2026-10-07,Post-patching restart verification
+CHG-20260076,NS_STO_01111,SERVICE_REQ,CLOSED,2026-03-25,Batch SLA warning during overnight retail close
+INC-20260077,NS_SUP_00692,INCIDENT,OPEN,2026-05-29,Requested schedule hold for seasonal promo freeze
+CHG-20260078,NS_STO_00247,CHANGE,IN_PROGRESS,2026-04-02,Transient file arrival delay from regional DC
+CHG-20260079,LWH_BATCH_0106,PROBLEM,RESOLVED,2026-03-18,Decommission readiness review inquiry
+CHG-20260080,LWH_BATCH_0024,SERVICE_REQ,CLOSED,2026-07-29,Post-patching restart verification
+INC-20260081,NS_MER_00954,INCIDENT,OPEN,2026-09-27,Batch SLA warning during overnight retail close
+CHG-20260082,LEGACY_UNMATCHED_JOB_035,CHANGE,IN_PROGRESS,2026-07-08,Requested schedule hold for seasonal promo freeze
+CHG-20260083,NS_ECO_00262,PROBLEM,RESOLVED,2026-01-02,Transient file arrival delay from regional DC
+CHG-20260084,NS_STO_01057,SERVICE_REQ,CLOSED,2026-09-17,Decommission readiness review inquiry
+INC-20260085,NS_MER_01062,INCIDENT,OPEN,2026-06-07,Post-patching restart verification
+CHG-20260086,NS_WAR_00119,CHANGE,IN_PROGRESS,2026-12-13,Batch SLA warning during overnight retail close
+CHG-20260087,NS_STO_01045,PROBLEM,RESOLVED,2026-07-11,Requested schedule hold for seasonal promo freeze
+CHG-20260088,LEGACY_UNMATCHED_JOB_007,SERVICE_REQ,CLOSED,2026-09-10,Transient file arrival delay from regional DC
+INC-20260089,NS_STO_00391,INCIDENT,OPEN,2026-11-22,Decommission readiness review inquiry
+CHG-20260090,NS_WAR_00365,CHANGE,IN_PROGRESS,2026-06-14,Post-patching restart verification
+CHG-20260091,NS_WAR_00701,PROBLEM,RESOLVED,2026-05-14,Batch SLA warning during overnight retail close
+CHG-20260092,NS_SUP_01010,SERVICE_REQ,CLOSED,2026-04-24,Requested schedule hold for seasonal promo freeze
+INC-20260093,NS_STO_00943,INCIDENT,OPEN,2025-12-23,Transient file arrival delay from regional DC
+CHG-20260094,NS_STO_01033,CHANGE,IN_PROGRESS,2026-09-02,Decommission readiness review inquiry
+CHG-20260095,NS_WAR_00749,PROBLEM,RESOLVED,2026-08-23,Post-patching restart verification
+CHG-20260096,LEGACY_UNMATCHED_JOB_041,SERVICE_REQ,CLOSED,2026-05-09,Batch SLA warning during overnight retail close
+INC-20260097,NS_WAR_00593,INCIDENT,OPEN,2026-07-19,Requested schedule hold for seasonal promo freeze
+CHG-20260098,NS_SUP_00812,CHANGE,IN_PROGRESS,2026-08-20,Transient file arrival delay from regional DC
+CHG-20260099,NS_STO_00925,PROBLEM,RESOLVED,2026-06-13,Decommission readiness review inquiry
+CHG-20260100,NS_WAR_00293,SERVICE_REQ,CLOSED,2026-09-28,Post-patching restart verification
+INC-20260101,ARCHIVE_LOG,INCIDENT,OPEN,2026-11-02,Batch SLA warning during overnight retail close
+CHG-20260102,LEGACY_UNMATCHED_JOB_048,CHANGE,IN_PROGRESS,2026-03-17,Requested schedule hold for seasonal promo freeze
+CHG-20260103,LEGACY_UNMATCHED_JOB_032,PROBLEM,RESOLVED,2026-03-10,Transient file arrival delay from regional DC
+CHG-20260104,NS_FIN_00573,SERVICE_REQ,CLOSED,2026-07-04,Decommission readiness review inquiry
+INC-20260105,NS_MER_01218,INCIDENT,OPEN,2026-01-28,Post-patching restart verification
+CHG-20260106,INIT_STEP,CHANGE,IN_PROGRESS,2026-02-11,Batch SLA warning during overnight retail close
+CHG-20260107,NS_WAR_01229,PROBLEM,RESOLVED,2026-01-09,Requested schedule hold for seasonal promo freeze
+CHG-20260108,LWH_BATCH_0032,SERVICE_REQ,CLOSED,2026-11-06,Transient file arrival delay from regional DC
+INC-20260109,NS_STO_00391,INCIDENT,OPEN,2026-11-14,Decommission readiness review inquiry
+CHG-20260110,NS_WAR_01169,CHANGE,IN_PROGRESS,2026-09-30,Post-patching restart verification
+CHG-20260111,NS_WAR_00803,PROBLEM,RESOLVED,2026-06-26,Batch SLA warning during overnight retail close
+CHG-20260112,NS_MER_00798,SERVICE_REQ,CLOSED,2026-01-25,Requested schedule hold for seasonal promo freeze
+INC-20260113,NS_SUP_00746,INCIDENT,OPEN,2026-10-11,Transient file arrival delay from regional DC
+CHG-20260114,LWH_BATCH_0120,CHANGE,IN_PROGRESS,2026-11-21,Decommission readiness review inquiry
+CHG-20260115,NS_WAR_01217,PROBLEM,RESOLVED,2026-08-19,Post-patching restart verification
+CHG-20260116,NS_MER_01218,SERVICE_REQ,CLOSED,2026-05-02,Batch SLA warning during overnight retail close
+INC-20260117,LEGACY_UNMATCHED_JOB_020,INCIDENT,OPEN,2026-09-08,Requested schedule hold for seasonal promo freeze
+CHG-20260118,NS_FIN_00729,CHANGE,IN_PROGRESS,2026-04-04,Transient file arrival delay from regional DC
+CHG-20260119,NS_WAR_01235,PROBLEM,RESOLVED,2026-04-28,Decommission readiness review inquiry
+CHG-20260120,NS_STO_01063,SERVICE_REQ,CLOSED,2026-01-20,Post-patching restart verification
+INC-20260121,NS_MER_00732,INCIDENT,OPEN,2026-04-02,Batch SLA warning during overnight retail close
+CHG-20260122,NS_ECO_00280,CHANGE,IN_PROGRESS,2026-08-24,Requested schedule hold for seasonal promo freeze
+CHG-20260123,NS_FIN_00015,PROBLEM,RESOLVED,2026-04-09,Transient file arrival delay from regional DC
+CHG-20260124,NS_SUP_00248,SERVICE_REQ,CLOSED,2026-05-14,Decommission readiness review inquiry
+INC-20260125,NS_ECO_01168,INCIDENT,OPEN,2026-09-06,Post-patching restart verification
+CHG-20260126,NS_STO_01081,CHANGE,IN_PROGRESS,2026-04-27,Batch SLA warning during overnight retail close
+CHG-20260127,NS_ECO_00286,PROBLEM,RESOLVED,2026-04-11,Requested schedule hold for seasonal promo freeze
+CHG-20260128,NS_SUP_00248,SERVICE_REQ,CLOSED,2026-12-13,Transient file arrival delay from regional DC
+INC-20260129,NS_WAR_00293,INCIDENT,OPEN,2026-10-08,Decommission readiness review inquiry
+CHG-20260130,LEGACY_UNMATCHED_JOB_026,CHANGE,IN_PROGRESS,2026-09-30,Post-patching restart verification
+CHG-20260131,NS_SUP_00980,PROBLEM,RESOLVED,2026-12-05,Batch SLA warning during overnight retail close
+CHG-20260132,LWH_BATCH_0065,SERVICE_REQ,CLOSED,2026-03-08,Requested schedule hold for seasonal promo freeze
+INC-20260133,NS_MER_00798,INCIDENT,OPEN,2026-10-01,Transient file arrival delay from regional DC
+CHG-20260134,NS_STO_01093,CHANGE,IN_PROGRESS,2026-05-26,Decommission readiness review inquiry
+CHG-20260135,LEGACY_UNMATCHED_JOB_005,PROBLEM,RESOLVED,2026-03-12,Post-patching restart verification
+CHG-20260136,NS_FIN_00507,SERVICE_REQ,CLOSED,2026-08-16,Batch SLA warning during overnight retail close
+INC-20260137,NS_STO_00325,INCIDENT,OPEN,2026-05-15,Requested schedule hold for seasonal promo freeze
+CHG-20260138,NS_STO_00925,CHANGE,IN_PROGRESS,2026-03-19,Transient file arrival delay from regional DC
+CHG-20260139,NS_WAR_01217,PROBLEM,RESOLVED,2026-03-07,Decommission readiness review inquiry
+CHG-20260140,NS_ECO_00268,SERVICE_REQ,CLOSED,2026-09-22,Post-patching restart verification
+INC-20260141,CYC_WINDOW_GUARD,INCIDENT,OPEN,2026-02-27,Batch SLA warning during overnight retail close
+CHG-20260142,NS_SUP_01010,CHANGE,IN_PROGRESS,2026-06-23,Requested schedule hold for seasonal promo freeze
+CHG-20260143,NS_SUP_00944,PROBLEM,RESOLVED,2026-11-08,Transient file arrival delay from regional DC
+CHG-20260144,NS_WAR_00071,SERVICE_REQ,CLOSED,2026-04-30,Decommission readiness review inquiry
+INC-20260145,NS_MER_01164,INCIDENT,OPEN,2026-07-18,Post-patching restart verification
+CHG-20260146,NS_FIN_00375,CHANGE,IN_PROGRESS,2026-08-28,Batch SLA warning during overnight retail close
+CHG-20260147,NS_STO_00097,PROBLEM,RESOLVED,2026-01-19,Requested schedule hold for seasonal promo freeze
+CHG-20260148,LEGACY_UNMATCHED_JOB_010,SERVICE_REQ,CLOSED,2026-06-01,Transient file arrival delay from regional DC
+INC-20260149,NS_SUP_00122,INCIDENT,OPEN,2026-09-18,Decommission readiness review inquiry
+CHG-20260150,NS_STO_00811,CHANGE,IN_PROGRESS,2026-07-24,Post-patching restart verification
+CHG-20260151,NS_FIN_00285,PROBLEM,RESOLVED,2026-06-07,Batch SLA warning during overnight retail close
+CHG-20260152,LEGACY_UNMATCHED_JOB_030,SERVICE_REQ,CLOSED,2026-04-09,Requested schedule hold for seasonal promo freeze
+INC-20260153,NS_ECO_00562,INCIDENT,OPEN,2026-01-08,Transient file arrival delay from regional DC
+CHG-20260154,NS_ECO_00214,CHANGE,IN_PROGRESS,2026-09-06,Decommission readiness review inquiry
+CHG-20260155,NS_ECO_01174,PROBLEM,RESOLVED,2026-09-30,Post-patching restart verification
+CHG-20260156,NS_ECO_00490,SERVICE_REQ,CLOSED,2026-04-27,Batch SLA warning during overnight retail close
+INC-20260157,LEGACY_UNMATCHED_JOB_040,INCIDENT,OPEN,2026-10-06,Requested schedule hold for seasonal promo freeze
+CHG-20260158,NS_STO_00847,CHANGE,IN_PROGRESS,2026-11-15,Transient file arrival delay from regional DC
+CHG-20260159,NS_FIN_00285,PROBLEM,RESOLVED,2026-12-08,Decommission readiness review inquiry
+CHG-20260160,CYC_WINDOW_GUARD,SERVICE_REQ,CLOSED,2026-03-21,Post-patching restart verification
+INC-20260161,LEGACY_UNMATCHED_JOB_033,INCIDENT,OPEN,2026-05-29,Batch SLA warning during overnight retail close
+CHG-20260162,NS_STO_01339,CHANGE,IN_PROGRESS,2026-09-10,Requested schedule hold for seasonal promo freeze
+CHG-20260163,NS_FIN_00573,PROBLEM,RESOLVED,2026-10-15,Transient file arrival delay from regional DC
+CHG-20260164,LEGACY_UNMATCHED_JOB_025,SERVICE_REQ,CLOSED,2026-07-21,Decommission readiness review inquiry
+INC-20260165,LEGACY_UNMATCHED_JOB_014,INCIDENT,OPEN,2026-07-11,Post-patching restart verification
+CHG-20260166,NS_STO_00259,CHANGE,IN_PROGRESS,2026-07-06,Batch SLA warning during overnight retail close
+CHG-20260167,NS_MER_00744,PROBLEM,RESOLVED,2026-05-05,Requested schedule hold for seasonal promo freeze
+CHG-20260168,FILE_WATCH,SERVICE_REQ,CLOSED,2026-08-06,Transient file arrival delay from regional DC
+INC-20260169,NS_WAR_00005,INCIDENT,OPEN,2026-01-23,Decommission readiness review inquiry
+CHG-20260170,NS_SUP_00452,CHANGE,IN_PROGRESS,2026-05-02,Post-patching restart verification
+CHG-20260171,NS_MER_01320,PROBLEM,RESOLVED,2026-10-15,Batch SLA warning during overnight retail close
+CHG-20260172,LEGACY_UNMATCHED_JOB_013,SERVICE_REQ,CLOSED,2026-06-02,Requested schedule hold for seasonal promo freeze
+INC-20260173,NS_WAR_01235,INCIDENT,OPEN,2026-05-05,Transient file arrival delay from regional DC
+CHG-20260174,NS_MER_01158,CHANGE,IN_PROGRESS,2026-01-24,Decommission readiness review inquiry
+CHG-20260175,NS_WAR_00173,PROBLEM,RESOLVED,2026-09-05,Post-patching restart verification
+CHG-20260176,NS_STO_01339,SERVICE_REQ,CLOSED,2026-05-27,Batch SLA warning during overnight retail close
+INC-20260177,NS_SUP_00134,INCIDENT,OPEN,2026-07-11,Requested schedule hold for seasonal promo freeze
+CHG-20260178,NS_STO_00373,CHANGE,IN_PROGRESS,2026-12-12,Transient file arrival delay from regional DC
+CHG-20260179,LWH_BATCH_0106,PROBLEM,RESOLVED,2026-05-06,Decommission readiness review inquiry
+CHG-20260180,NS_WAR_01217,SERVICE_REQ,CLOSED,2026-04-01,Post-patching restart verification
+INC-20260181,NS_WAR_01025,INCIDENT,OPEN,2026-04-23,Batch SLA warning during overnight retail close
+CHG-20260182,NS_SUP_00974,CHANGE,IN_PROGRESS,2026-05-22,Requested schedule hold for seasonal promo freeze
+CHG-20260183,NS_STO_01339,PROBLEM,RESOLVED,2026-02-10,Transient file arrival delay from regional DC
+CHG-20260184,NS_FIN_00549,SERVICE_REQ,CLOSED,2026-09-25,Decommission readiness review inquiry
+INC-20260185,NS_STO_00823,INCIDENT,OPEN,2026-06-12,Post-patching restart verification
+CHG-20260186,LWH_BATCH_0068,CHANGE,IN_PROGRESS,2026-10-02,Batch SLA warning during overnight retail close
+CHG-20260187,NS_ECO_00310,PROBLEM,RESOLVED,2026-05-05,Requested schedule hold for seasonal promo freeze
+CHG-20260188,NS_MER_01164,SERVICE_REQ,CLOSED,2026-03-28,Transient file arrival delay from regional DC
+INC-20260189,LEGACY_UNMATCHED_JOB_020,INCIDENT,OPEN,2026-10-09,Decommission readiness review inquiry
+CHG-20260190,NS_ECO_00760,CHANGE,IN_PROGRESS,2026-08-02,Post-patching restart verification
+CHG-20260191,LWH_BATCH_0061,PROBLEM,RESOLVED,2026-02-25,Batch SLA warning during overnight retail close
+CHG-20260192,NS_STO_00307,SERVICE_REQ,CLOSED,2026-08-12,Requested schedule hold for seasonal promo freeze
+INC-20260193,NS_SUP_01316,INCIDENT,OPEN,2026-09-28,Transient file arrival delay from regional DC
+CHG-20260194,NS_STO_00949,CHANGE,IN_PROGRESS,2026-04-17,Decommission readiness review inquiry
+CHG-20260195,LEGACY_UNMATCHED_JOB_026,PROBLEM,RESOLVED,2026-11-15,Post-patching restart verification
+CHG-20260196,NS_SUP_00452,SERVICE_REQ,CLOSED,2026-09-30,Batch SLA warning during overnight retail close
+INC-20260197,LEGACY_UNMATCHED_JOB_040,INCIDENT,OPEN,2026-09-05,Requested schedule hold for seasonal promo freeze
+CHG-20260198,NS_WAR_00383,CHANGE,IN_PROGRESS,2026-06-23,Transient file arrival delay from regional DC
+CHG-20260199,NS_MER_01038,PROBLEM,RESOLVED,2026-10-01,Decommission readiness review inquiry
+CHG-20260200,NS_FIN_00507,SERVICE_REQ,CLOSED,2026-02-07,Post-patching restart verification
+INC-20260201,NS_MER_00018,INCIDENT,OPEN,2026-12-10,Batch SLA warning during overnight retail close
+CHG-20260202,NS_ECO_00490,CHANGE,IN_PROGRESS,2026-05-10,Requested schedule hold for seasonal promo freeze
+CHG-20260203,NS_WAR_00713,PROBLEM,RESOLVED,2026-06-07,Transient file arrival delay from regional DC
+CHG-20260204,NS_ECO_00310,SERVICE_REQ,CLOSED,2026-07-23,Decommission readiness review inquiry
+INC-20260205,NS_WAR_01223,INCIDENT,OPEN,2026-01-20,Post-patching restart verification
+CHG-20260206,NS_SUP_00818,CHANGE,IN_PROGRESS,2026-01-29,Batch SLA warning during overnight retail close
+CHG-20260207,LWH_BATCH_0116,PROBLEM,RESOLVED,2026-08-06,Requested schedule hold for seasonal promo freeze
+CHG-20260208,NS_STO_00943,SERVICE_REQ,CLOSED,2026-01-21,Transient file arrival delay from regional DC
+INC-20260209,NS_ECO_00304,INCIDENT,OPEN,2026-05-31,Decommission readiness review inquiry
+CHG-20260210,NS_ECO_00976,CHANGE,IN_PROGRESS,2026-10-09,Post-patching restart verification
+CHG-20260211,LWH_BATCH_0065,PROBLEM,RESOLVED,2026-11-04,Batch SLA warning during overnight retail close
+CHG-20260212,CYC_START_CAP,SERVICE_REQ,CLOSED,2026-08-06,Requested schedule hold for seasonal promo freeze
+INC-20260213,ARCHIVE_LOG,INCIDENT,OPEN,2026-11-06,Transient file arrival delay from regional DC
+CHG-20260214,NS_ECO_00166,CHANGE,IN_PROGRESS,2026-08-11,Decommission readiness review inquiry
+CHG-20260215,NS_ECO_00562,PROBLEM,RESOLVED,2026-10-20,Post-patching restart verification
+CHG-20260216,NS_MER_01236,SERVICE_REQ,CLOSED,2026-01-19,Batch SLA warning during overnight retail close
+INC-20260217,NS_SUP_00248,INCIDENT,OPEN,2026-05-24,Requested schedule hold for seasonal promo freeze
+CHG-20260218,NS_STO_00643,CHANGE,IN_PROGRESS,2026-01-24,Transient file arrival delay from regional DC
+CHG-20260219,NS_MER_01206,PROBLEM,RESOLVED,2026-03-06,Decommission readiness review inquiry
+CHG-20260220,NS_SUP_00470,SERVICE_REQ,CLOSED,2026-11-05,Post-patching restart verification
+INC-20260221,NS_STO_00601,INCIDENT,OPEN,2026-08-04,Batch SLA warning during overnight retail close
+CHG-20260222,LWH_BATCH_0079,CHANGE,IN_PROGRESS,2026-05-21,Requested schedule hold for seasonal promo freeze
+CHG-20260223,NS_FIN_01275,PROBLEM,RESOLVED,2026-09-01,Transient file arrival delay from regional DC
+CHG-20260224,NS_MER_00864,SERVICE_REQ,CLOSED,2026-09-07,Decommission readiness review inquiry
+INC-20260225,HEARTBEAT,INCIDENT,OPEN,2026-11-14,Post-patching restart verification
+CHG-20260226,CYC_START_CAP,CHANGE,IN_PROGRESS,2026-03-10,Batch SLA warning during overnight retail close
+CHG-20260227,NS_FIN_01047,PROBLEM,RESOLVED,2026-06-16,Requested schedule hold for seasonal promo freeze
+CHG-20260228,LWH_BATCH_0110,SERVICE_REQ,CLOSED,2026-02-08,Transient file arrival delay from regional DC
+INC-20260229,LEGACY_UNMATCHED_JOB_020,INCIDENT,OPEN,2026-05-15,Decommission readiness review inquiry
+CHG-20260230,LEGACY_UNMATCHED_JOB_008,CHANGE,IN_PROGRESS,2026-08-25,Post-patching restart verification
+CHG-20260231,LEGACY_UNMATCHED_JOB_006,PROBLEM,RESOLVED,2026-01-09,Batch SLA warning during overnight retail close
+CHG-20260232,NS_WAR_00383,SERVICE_REQ,CLOSED,2026-08-23,Requested schedule hold for seasonal promo freeze
+INC-20260233,LEGACY_UNMATCHED_JOB_024,INCIDENT,OPEN,2026-08-08,Transient file arrival delay from regional DC
+CHG-20260234,NS_WAR_00119,CHANGE,IN_PROGRESS,2026-09-26,Decommission readiness review inquiry
+CHG-20260235,NS_STO_00739,PROBLEM,RESOLVED,2026-03-02,Post-patching restart verification
+CHG-20260236,NS_STO_00925,SERVICE_REQ,CLOSED,2026-01-08,Batch SLA warning during overnight retail close
+INC-20260237,NS_SUP_00812,INCIDENT,OPEN,2026-01-31,Requested schedule hold for seasonal promo freeze
+CHG-20260238,NS_SUP_01334,CHANGE,IN_PROGRESS,2026-07-02,Transient file arrival delay from regional DC
+CHG-20260239,NS_SUP_01316,PROBLEM,RESOLVED,2026-10-20,Decommission readiness review inquiry
+CHG-20260240,NS_FIN_01293,SERVICE_REQ,CLOSED,2026-10-28,Post-patching restart verification
+INC-20260241,LEGACY_UNMATCHED_JOB_046,INCIDENT,OPEN,2026-02-08,Batch SLA warning during overnight retail close
+CHG-20260242,NS_STO_00259,CHANGE,IN_PROGRESS,2025-12-23,Requested schedule hold for seasonal promo freeze
+CHG-20260243,NS_WAR_01289,PROBLEM,RESOLVED,2026-03-11,Transient file arrival delay from regional DC
+CHG-20260244,NS_FIN_00663,SERVICE_REQ,CLOSED,2026-08-19,Decommission readiness review inquiry
+INC-20260245,LEGACY_UNMATCHED_JOB_009,INCIDENT,OPEN,2026-05-31,Post-patching restart verification
+CHG-20260246,NS_FIN_00237,CHANGE,IN_PROGRESS,2026-01-02,Batch SLA warning during overnight retail close
+CHG-20260247,NS_ECO_00310,PROBLEM,RESOLVED,2026-06-21,Requested schedule hold for seasonal promo freeze
+CHG-20260248,NS_WAR_00179,SERVICE_REQ,CLOSED,2026-08-10,Transient file arrival delay from regional DC
+INC-20260249,LEGACY_UNMATCHED_JOB_048,INCIDENT,OPEN,2026-06-22,Decommission readiness review inquiry
+CHG-20260250,LEGACY_UNMATCHED_JOB_026,CHANGE,IN_PROGRESS,2026-07-07,Post-patching restart verification
+CHG-20260251,NS_STO_00775,PROBLEM,RESOLVED,2026-10-22,Batch SLA warning during overnight retail close
+CHG-20260252,NS_ECO_00310,SERVICE_REQ,CLOSED,2026-07-10,Requested schedule hold for seasonal promo freeze
+INC-20260253,LEGACY_UNMATCHED_JOB_035,INCIDENT,OPEN,2026-12-01,Transient file arrival delay from regional DC
+CHG-20260254,NS_SUP_01334,CHANGE,IN_PROGRESS,2026-05-04,Decommission readiness review inquiry
+CHG-20260255,NS_STO_01051,PROBLEM,RESOLVED,2026-02-21,Post-patching restart verification
+CHG-20260256,LEGACY_UNMATCHED_JOB_023,SERVICE_REQ,CLOSED,2026-09-03,Batch SLA warning during overnight retail close
+INC-20260257,NS_WAR_00131,INCIDENT,OPEN,2025-12-25,Requested schedule hold for seasonal promo freeze
+CHG-20260258,NS_WAR_00863,CHANGE,IN_PROGRESS,2026-11-07,Transient file arrival delay from regional DC
+CHG-20260259,LEGACY_UNMATCHED_JOB_003,PROBLEM,RESOLVED,2026-04-07,Decommission readiness review inquiry
+CHG-20260260,NS_ECO_00280,SERVICE_REQ,CLOSED,2026-10-15,Post-patching restart verification
+INC-20260261,NS_ECO_00562,INCIDENT,OPEN,2026-10-24,Batch SLA warning during overnight retail close
+CHG-20260262,NS_STO_00823,CHANGE,IN_PROGRESS,2026-07-10,Requested schedule hold for seasonal promo freeze
+CHG-20260263,NS_STO_00847,PROBLEM,RESOLVED,2026-08-13,Transient file arrival delay from regional DC
+CHG-20260264,CLEANUP,SERVICE_REQ,CLOSED,2026-07-19,Decommission readiness review inquiry
+INC-20260265,FILE_WATCH,INCIDENT,OPEN,2026-06-28,Post-patching restart verification
+CHG-20260266,NS_SUP_00452,CHANGE,IN_PROGRESS,2026-11-29,Batch SLA warning during overnight retail close
+CHG-20260267,CYC_END_CAP,PROBLEM,RESOLVED,2026-12-11,Requested schedule hold for seasonal promo freeze
+CHG-20260268,NS_FIN_00285,SERVICE_REQ,CLOSED,2025-12-31,Transient file arrival delay from regional DC
+INC-20260269,NS_STO_01081,INCIDENT,OPEN,2026-05-01,Decommission readiness review inquiry
+CHG-20260270,NS_ECO_00286,CHANGE,IN_PROGRESS,2026-06-06,Post-patching restart verification
+CHG-20260271,NS_STO_00823,PROBLEM,RESOLVED,2026-04-24,Batch SLA warning during overnight retail close
+CHG-20260272,NS_FIN_00741,SERVICE_REQ,CLOSED,2026-10-06,Requested schedule hold for seasonal promo freeze
+INC-20260273,NS_FIN_00693,INCIDENT,OPEN,2026-11-17,Transient file arrival delay from regional DC
+CHG-20260274,NS_WAR_00821,CHANGE,IN_PROGRESS,2026-06-02,Decommission readiness review inquiry
+CHG-20260275,CYC_WINDOW_GUARD,PROBLEM,RESOLVED,2026-10-18,Post-patching restart verification
+CHG-20260276,LWH_BATCH_0111,SERVICE_REQ,CLOSED,2026-03-31,Batch SLA warning during overnight retail close
+INC-20260277,NS_SUP_00818,INCIDENT,OPEN,2026-09-12,Requested schedule hold for seasonal promo freeze
+CHG-20260278,NS_FIN_00957,CHANGE,IN_PROGRESS,2026-03-29,Transient file arrival delay from regional DC
+CHG-20260279,NS_WAR_00179,PROBLEM,RESOLVED,2026-06-07,Decommission readiness review inquiry
+CHG-20260280,NS_SUP_00638,SERVICE_REQ,CLOSED,2026-08-22,Post-patching restart verification
+INC-20260281,LEGACY_UNMATCHED_JOB_044,INCIDENT,OPEN,2026-08-08,Batch SLA warning during overnight retail close
+CHG-20260282,NS_STO_00049,CHANGE,IN_PROGRESS,2026-03-10,Requested schedule hold for seasonal promo freeze
+CHG-20260283,NS_SUP_00302,PROBLEM,RESOLVED,2026-02-10,Transient file arrival delay from regional DC
+CHG-20260284,NS_STO_00949,SERVICE_REQ,CLOSED,2025-12-28,Decommission readiness review inquiry
+INC-20260285,NS_STO_00517,INCIDENT,OPEN,2026-11-19,Post-patching restart verification
+CHG-20260286,NS_WAR_01025,CHANGE,IN_PROGRESS,2026-10-15,Batch SLA warning during overnight retail close
+CHG-20260287,NS_MER_01062,PROBLEM,RESOLVED,2026-09-26,Requested schedule hold for seasonal promo freeze
+CHG-20260288,NS_ECO_00184,SERVICE_REQ,CLOSED,2026-10-21,Transient file arrival delay from regional DC
+INC-20260289,NS_FIN_00351,INCIDENT,OPEN,2026-09-10,Decommission readiness review inquiry
+CHG-20260290,NS_MER_01050,CHANGE,IN_PROGRESS,2026-03-16,Post-patching restart verification
+CHG-20260291,NS_SUP_00536,PROBLEM,RESOLVED,2026-11-04,Batch SLA warning during overnight retail close
+CHG-20260292,LEGACY_UNMATCHED_JOB_005,SERVICE_REQ,CLOSED,2026-02-23,Requested schedule hold for seasonal promo freeze
+INC-20260293,NS_STO_00811,INCIDENT,OPEN,2026-01-02,Transient file arrival delay from regional DC
+CHG-20260294,NS_FIN_00729,CHANGE,IN_PROGRESS,2026-01-24,Decommission readiness review inquiry
+CHG-20260295,NS_FIN_00963,PROBLEM,RESOLVED,2026-12-14,Post-patching restart verification
+CHG-20260296,NS_ECO_00082,SERVICE_REQ,CLOSED,2026-08-12,Batch SLA warning during overnight retail close
+INC-20260297,NS_STO_00325,INCIDENT,OPEN,2026-05-21,Requested schedule hold for seasonal promo freeze
+CHG-20260298,NS_SUP_00242,CHANGE,IN_PROGRESS,2026-03-01,Transient file arrival delay from regional DC
+CHG-20260299,LEGACY_UNMATCHED_JOB_020,PROBLEM,RESOLVED,2026-02-03,Decommission readiness review inquiry
+CHG-20260300,NS_WAR_01265,SERVICE_REQ,CLOSED,2026-03-09,Post-patching restart verification
+INC-20260301,NS_WAR_01331,INCIDENT,OPEN,2026-07-14,Batch SLA warning during overnight retail close
+CHG-20260302,LEGACY_UNMATCHED_JOB_018,CHANGE,IN_PROGRESS,2026-12-06,Requested schedule hold for seasonal promo freeze
+CHG-20260303,NS_SUP_00452,PROBLEM,RESOLVED,2026-03-11,Transient file arrival delay from regional DC
+CHG-20260304,NS_ECO_00406,SERVICE_REQ,CLOSED,2026-05-11,Decommission readiness review inquiry
+INC-20260305,NS_ECO_00262,INCIDENT,OPEN,2025-12-27,Post-patching restart verification
+CHG-20260306,NS_WAR_01013,CHANGE,IN_PROGRESS,2026-05-27,Batch SLA warning during overnight retail close
+CHG-20260307,LEGACY_UNMATCHED_JOB_009,PROBLEM,RESOLVED,2026-11-07,Requested schedule hold for seasonal promo freeze
+CHG-20260308,NS_WAR_01235,SERVICE_REQ,CLOSED,2026-11-18,Transient file arrival delay from regional DC
+INC-20260309,NS_FIN_01197,INCIDENT,OPEN,2026-11-16,Decommission readiness review inquiry
+CHG-20260310,NS_STO_00307,CHANGE,IN_PROGRESS,2026-10-02,Post-patching restart verification
+CHG-20260311,CYC_WINDOW_GUARD,PROBLEM,RESOLVED,2026-02-12,Batch SLA warning during overnight retail close
+CHG-20260312,NS_MER_01164,SERVICE_REQ,CLOSED,2026-02-17,Requested schedule hold for seasonal promo freeze
+INC-20260313,NS_SUP_00536,INCIDENT,OPEN,2026-02-16,Transient file arrival delay from regional DC
+CHG-20260314,NS_FIN_00063,CHANGE,IN_PROGRESS,2026-02-23,Decommission readiness review inquiry
+CHG-20260315,CLEANUP,PROBLEM,RESOLVED,2026-09-21,Post-patching restart verification
+CHG-20260316,NS_STO_01063,SERVICE_REQ,CLOSED,2026-09-09,Batch SLA warning during overnight retail close
+INC-20260317,NS_STO_01069,INCIDENT,OPEN,2026-02-28,Requested schedule hold for seasonal promo freeze
+CHG-20260318,NS_WAR_00071,CHANGE,IN_PROGRESS,2026-11-23,Transient file arrival delay from regional DC
+CHG-20260319,NS_MER_01308,PROBLEM,RESOLVED,2026-09-10,Decommission readiness review inquiry
+CHG-20260320,NS_WAR_00731,SERVICE_REQ,CLOSED,2026-11-26,Post-patching restart verification
+INC-20260321,LEGACY_UNMATCHED_JOB_015,INCIDENT,OPEN,2026-01-25,Batch SLA warning during overnight retail close
+CHG-20260322,NS_WAR_00173,CHANGE,IN_PROGRESS,2026-03-10,Requested schedule hold for seasonal promo freeze
+CHG-20260323,NS_MER_00114,PROBLEM,RESOLVED,2026-08-30,Transient file arrival delay from regional DC
+CHG-20260324,NS_SUP_00932,SERVICE_REQ,CLOSED,2026-12-05,Decommission readiness review inquiry
+INC-20260325,NS_FIN_00813,INCIDENT,OPEN,2026-08-17,Post-patching restart verification
+CHG-20260326,NS_SUP_00134,CHANGE,IN_PROGRESS,2026-05-25,Batch SLA warning during overnight retail close
+CHG-20260327,LWH_BATCH_0095,PROBLEM,RESOLVED,2026-06-09,Requested schedule hold for seasonal promo freeze
+CHG-20260328,NS_ECO_00208,SERVICE_REQ,CLOSED,2026-06-28,Transient file arrival delay from regional DC
+INC-20260329,LEGACY_UNMATCHED_JOB_021,INCIDENT,OPEN,2026-05-24,Decommission readiness review inquiry
+CHG-20260330,LWH_BATCH_0090,CHANGE,IN_PROGRESS,2026-10-14,Post-patching restart verification
+CHG-20260331,NS_ECO_00976,PROBLEM,RESOLVED,2026-10-28,Batch SLA warning during overnight retail close
+CHG-20260332,NS_ECO_00274,SERVICE_REQ,CLOSED,2026-08-05,Requested schedule hold for seasonal promo freeze
+INC-20260333,NS_ECO_01090,INCIDENT,OPEN,2026-02-17,Transient file arrival delay from regional DC
+CHG-20260334,NS_SUP_00572,CHANGE,IN_PROGRESS,2026-10-04,Decommission readiness review inquiry
+CHG-20260335,LEGACY_UNMATCHED_JOB_023,PROBLEM,RESOLVED,2026-06-05,Post-patching restart verification
+CHG-20260336,NS_FIN_00813,SERVICE_REQ,CLOSED,2026-02-05,Batch SLA warning during overnight retail close
+INC-20260337,NS_STO_01033,INCIDENT,OPEN,2026-11-14,Requested schedule hold for seasonal promo freeze
+CHG-20260338,NS_STO_01057,CHANGE,IN_PROGRESS,2026-10-12,Transient file arrival delay from regional DC
+CHG-20260339,NS_MER_00006,PROBLEM,RESOLVED,2026-04-27,Decommission readiness review inquiry
+CHG-20260340,NS_SUP_00578,SERVICE_REQ,CLOSED,2026-11-30,Post-patching restart verification
+INC-20260341,NS_FIN_00957,INCIDENT,OPEN,2026-03-19,Batch SLA warning during overnight retail close
+CHG-20260342,ARCHIVE_LOG,CHANGE,IN_PROGRESS,2026-05-22,Requested schedule hold for seasonal promo freeze
+CHG-20260343,NS_ECO_00184,PROBLEM,RESOLVED,2026-09-04,Transient file arrival delay from regional DC
+CHG-20260344,LEGACY_UNMATCHED_JOB_005,SERVICE_REQ,CLOSED,2026-08-17,Decommission readiness review inquiry
+INC-20260345,NS_MER_00906,INCIDENT,OPEN,2026-02-23,Post-patching restart verification
+CHG-20260346,LWH_BATCH_0061,CHANGE,IN_PROGRESS,2026-01-13,Batch SLA warning during overnight retail close
+CHG-20260347,CYC_WINDOW_GUARD,PROBLEM,RESOLVED,2026-10-17,Requested schedule hold for seasonal promo freeze
+CHG-20260348,LWH_BATCH_0007,SERVICE_REQ,CLOSED,2026-01-03,Transient file arrival delay from regional DC
+INC-20260349,LEGACY_UNMATCHED_JOB_019,INCIDENT,OPEN,2026-07-14,Decommission readiness review inquiry
+CHG-20260350,NS_SUP_00974,CHANGE,IN_PROGRESS,2026-08-14,Post-patching restart verification
+CHG-20260351,NS_STO_01237,PROBLEM,RESOLVED,2026-05-06,Batch SLA warning during overnight retail close
+CHG-20260352,NS_MER_00114,SERVICE_REQ,CLOSED,2026-01-28,Requested schedule hold for seasonal promo freeze
+INC-20260353,NS_STO_01057,INCIDENT,OPEN,2026-03-18,Transient file arrival delay from regional DC
+CHG-20260354,LEGACY_UNMATCHED_JOB_022,CHANGE,IN_PROGRESS,2026-10-22,Decommission readiness review inquiry
+CHG-20260355,NS_MER_01086,PROBLEM,RESOLVED,2026-04-03,Post-patching restart verification
+CHG-20260356,NS_FIN_01275,SERVICE_REQ,CLOSED,2026-01-07,Batch SLA warning during overnight retail close
+INC-20260357,NS_SUP_00980,INCIDENT,OPEN,2026-01-28,Requested schedule hold for seasonal promo freeze
+CHG-20260358,NS_MER_00006,CHANGE,IN_PROGRESS,2026-01-14,Transient file arrival delay from regional DC
+CHG-20260359,NS_FIN_00405,PROBLEM,RESOLVED,2026-04-22,Decommission readiness review inquiry
+CHG-20260360,NS_FIN_00477,SERVICE_REQ,CLOSED,2026-11-20,Post-patching restart verification
+INC-20260361,NS_WAR_00071,INCIDENT,OPEN,2026-06-25,Batch SLA warning during overnight retail close
+CHG-20260362,LWH_BATCH_0012,CHANGE,IN_PROGRESS,2026-08-23,Requested schedule hold for seasonal promo freeze
+CHG-20260363,NS_ECO_00268,PROBLEM,RESOLVED,2026-01-13,Transient file arrival delay from regional DC
+CHG-20260364,LWH_BATCH_0119,SERVICE_REQ,CLOSED,2026-09-28,Decommission readiness review inquiry
+INC-20260365,NS_FIN_00423,INCIDENT,OPEN,2026-08-10,Post-patching restart verification
+CHG-20260366,NS_ECO_00304,CHANGE,IN_PROGRESS,2026-03-17,Batch SLA warning during overnight retail close
+CHG-20260367,NS_ECO_01174,PROBLEM,RESOLVED,2026-11-12,Requested schedule hold for seasonal promo freeze
+CHG-20260368,NS_WAR_00071,SERVICE_REQ,CLOSED,2026-08-21,Transient file arrival delay from regional DC
+INC-20260369,LWH_BATCH_0077,INCIDENT,OPEN,2026-12-02,Decommission readiness review inquiry
+CHG-20260370,NS_WAR_00731,CHANGE,IN_PROGRESS,2026-10-23,Post-patching restart verification
+CHG-20260371,NS_SUP_00872,PROBLEM,RESOLVED,2026-11-27,Batch SLA warning during overnight retail close
+CHG-20260372,NS_STO_01267,SERVICE_REQ,CLOSED,2026-12-14,Requested schedule hold for seasonal promo freeze
+INC-20260373,NS_STO_00949,INCIDENT,OPEN,2026-01-29,Transient file arrival delay from regional DC
+CHG-20260374,LWH_BATCH_0090,CHANGE,IN_PROGRESS,2026-05-22,Decommission readiness review inquiry
+CHG-20260375,NS_STO_00661,PROBLEM,RESOLVED,2026-09-28,Post-patching restart verification
+CHG-20260376,LEGACY_UNMATCHED_JOB_037,SERVICE_REQ,CLOSED,2026-09-03,Batch SLA warning during overnight retail close
+INC-20260377,NS_STO_01093,INCIDENT,OPEN,2026-07-06,Requested schedule hold for seasonal promo freeze
+CHG-20260378,NS_SUP_00818,CHANGE,IN_PROGRESS,2026-10-20,Transient file arrival delay from regional DC
+CHG-20260379,NS_STO_00661,PROBLEM,RESOLVED,2026-01-29,Decommission readiness review inquiry
+CHG-20260380,NS_ECO_00166,SERVICE_REQ,CLOSED,2026-04-10,Post-patching restart verification
+INC-20260381,NS_WAR_00131,INCIDENT,OPEN,2026-11-11,Batch SLA warning during overnight retail close
+CHG-20260382,NS_STO_00451,CHANGE,IN_PROGRESS,2026-06-17,Requested schedule hold for seasonal promo freeze
+CHG-20260383,NS_MER_00342,PROBLEM,RESOLVED,2026-11-01,Transient file arrival delay from regional DC
+CHG-20260384,NS_ECO_00268,SERVICE_REQ,CLOSED,2026-09-06,Decommission readiness review inquiry
+INC-20260385,NS_STO_00325,INCIDENT,OPEN,2026-11-02,Post-patching restart verification
+CHG-20260386,NS_STO_00739,CHANGE,IN_PROGRESS,2026-06-28,Batch SLA warning during overnight retail close
+CHG-20260387,NS_FIN_00501,PROBLEM,RESOLVED,2026-08-12,Requested schedule hold for seasonal promo freeze
+CHG-20260388,NS_SUP_00692,SERVICE_REQ,CLOSED,2026-07-09,Transient file arrival delay from regional DC
+INC-20260389,NS_FIN_00729,INCIDENT,OPEN,2026-06-03,Decommission readiness review inquiry
+CHG-20260390,NS_SUP_00974,CHANGE,IN_PROGRESS,2026-02-16,Post-patching restart verification
+CHG-20260391,LWH_BATCH_0081,PROBLEM,RESOLVED,2026-01-21,Batch SLA warning during overnight retail close
+CHG-20260392,NS_MER_01086,SERVICE_REQ,CLOSED,2026-09-14,Requested schedule hold for seasonal promo freeze
+INC-20260393,CYC_WINDOW_GUARD,INCIDENT,OPEN,2026-01-30,Transient file arrival delay from regional DC
+CHG-20260394,NS_FIN_01083,CHANGE,IN_PROGRESS,2026-01-25,Decommission readiness review inquiry
+CHG-20260395,NS_WAR_01085,PROBLEM,RESOLVED,2026-05-21,Post-patching restart verification
+CHG-20260396,NS_WAR_01277,SERVICE_REQ,CLOSED,2026-05-30,Batch SLA warning during overnight retail close
+INC-20260397,LEGACY_UNMATCHED_JOB_026,INCIDENT,OPEN,2026-07-20,Requested schedule hold for seasonal promo freeze
+CHG-20260398,NS_ECO_00406,CHANGE,IN_PROGRESS,2026-07-04,Transient file arrival delay from regional DC
+CHG-20260399,NS_WAR_01271,PROBLEM,RESOLVED,2026-01-01,Decommission readiness review inquiry
+CHG-20260400,NS_MER_00744,SERVICE_REQ,CLOSED,2026-07-31,Post-patching restart verification
+INC-20260401,NS_SUP_00902,INCIDENT,OPEN,2026-12-09,Batch SLA warning during overnight retail close
+CHG-20260402,NS_SUP_00242,CHANGE,IN_PROGRESS,2026-04-01,Requested schedule hold for seasonal promo freeze
+CHG-20260403,LEGACY_UNMATCHED_JOB_049,PROBLEM,RESOLVED,2026-11-06,Transient file arrival delay from regional DC
+CHG-20260404,NS_SUP_00530,SERVICE_REQ,CLOSED,2026-10-14,Decommission readiness review inquiry
+INC-20260405,NS_MER_01158,INCIDENT,OPEN,2026-04-11,Post-patching restart verification
+CHG-20260406,NS_FIN_01197,CHANGE,IN_PROGRESS,2026-08-27,Batch SLA warning during overnight retail close
+CHG-20260407,NS_FIN_01113,PROBLEM,RESOLVED,2026-09-19,Requested schedule hold for seasonal promo freeze
+CHG-20260408,NS_SUP_00380,SERVICE_REQ,CLOSED,2026-11-10,Transient file arrival delay from regional DC
+INC-20260409,NS_WAR_01145,INCIDENT,OPEN,2026-10-19,Decommission readiness review inquiry
+CHG-20260410,CYC_WINDOW_GUARD,CHANGE,IN_PROGRESS,2026-07-22,Post-patching restart verification
+CHG-20260411,NS_STO_00307,PROBLEM,RESOLVED,2026-04-11,Batch SLA warning during overnight retail close
+CHG-20260412,LEGACY_UNMATCHED_JOB_023,SERVICE_REQ,CLOSED,2026-12-05,Requested schedule hold for seasonal promo freeze
+INC-20260413,CLEANUP,INCIDENT,OPEN,2026-09-14,Transient file arrival delay from regional DC
+CHG-20260414,NS_SUP_00404,CHANGE,IN_PROGRESS,2026-03-12,Decommission readiness review inquiry
+CHG-20260415,NS_FIN_00879,PROBLEM,RESOLVED,2026-09-17,Post-patching restart verification
+CHG-20260416,NS_MER_01080,SERVICE_REQ,CLOSED,2026-10-18,Batch SLA warning during overnight retail close
+INC-20260417,NS_MER_01284,INCIDENT,OPEN,2026-05-30,Requested schedule hold for seasonal promo freeze
+CHG-20260418,LEGACY_UNMATCHED_JOB_033,CHANGE,IN_PROGRESS,2026-05-03,Transient file arrival delay from regional DC
+CHG-20260419,NS_FIN_00405,PROBLEM,RESOLVED,2026-12-04,Decommission readiness review inquiry
+CHG-20260420,NS_MER_01308,SERVICE_REQ,CLOSED,2025-12-29,Post-patching restart verification

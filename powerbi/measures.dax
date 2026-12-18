@@ -1,0 +1,137 @@
+-- ============================================================================
+-- Northstar Retail & Logistics — Power BI DAX Measure Library
+-- Model: powerbi/semantic_model.json
+-- ============================================================================
+
+-- ----------------------------------------------------------------------------
+-- 1. Monthly Activity & Complete-Day Coverage Normalization
+-- ----------------------------------------------------------------------------
+
+Total Monthly Runs :=
+SUM ( fact_job_run_monthly[run_count] )
+
+Covered Days (Env-Aware) :=
+VAR SelectedEnv = SELECTEDVALUE ( dim_job[env], "PROD" )
+RETURN
+    IF (
+        SelectedEnv = "NONPROD",
+        SUM ( dim_month[nonprod_days_covered] ),
+        SUM ( dim_month[prod_days_covered] )
+    )
+
+Coverage Status (Env-Aware) :=
+VAR SelectedEnv = SELECTEDVALUE ( dim_job[env], "PROD" )
+RETURN
+    IF (
+        SelectedEnv = "NONPROD",
+        SELECTEDVALUE ( dim_month[nonprod_coverage] ),
+        SELECTEDVALUE ( dim_month[prod_coverage] )
+    )
+
+-- Returns BLANK() when coverage is NONE (or 0 covered days) to prevent divide-by-zero
+-- and suppress misleading zero-rate points in out-of-window months.
+Runs per Covered Day :=
+VAR CovStatus = [Coverage Status (Env-Aware)]
+VAR DaysCov   = [Covered Days (Env-Aware)]
+VAR Runs      = [Total Monthly Runs]
+RETURN
+    IF (
+        CovStatus = "NONE" || DaysCov <= 0 || ISBLANK ( DaysCov ),
+        BLANK (),
+        DIVIDE ( Runs, DaysCov )
+    )
+
+-- Appends '*' to partial-coverage months (e.g., 2025-11*, 2026-12*) for clear visual signaling.
+Month Label (Partial Starred) :=
+VAR Mk        = SELECTEDVALUE ( dim_month[month_key] )
+VAR CovStatus = [Coverage Status (Env-Aware)]
+RETURN
+    IF (
+        ISBLANK ( Mk ),
+        BLANK (),
+        IF ( CovStatus = "PARTIAL", Mk & "*", Mk )
+    )
+
+-- ----------------------------------------------------------------------------
+-- 2. Directed Dependency Graph (Active Producer / Inactive Consumer)
+-- ----------------------------------------------------------------------------
+
+-- Uses active relationship: bridge_job_condition[producer_job_key] -> dim_job[job_key]
+Downstream Consumer Count :=
+COUNTROWS ( bridge_job_condition )
+
+-- Activates inactive relationship: bridge_job_condition[consumer_job_key] -> dim_job[job_key]
+Upstream Producer Count :=
+CALCULATE (
+    COUNTROWS ( bridge_job_condition ),
+    USERELATIONSHIP ( bridge_job_condition[consumer_job_key], dim_job[job_key] )
+)
+
+-- ----------------------------------------------------------------------------
+-- 3. Disconnected ITSM Context Island (TREATAS Lookup Only)
+-- ----------------------------------------------------------------------------
+
+-- fact_ops_ticket_island has NO physical relationship to dim_job.
+-- TREATAS projects dim_job[job_name] strictly for analyst context; never used in gate verdicts.
+Context ITSM Ticket Count :=
+CALCULATE (
+    COUNTROWS ( fact_ops_ticket_island ),
+    TREATAS ( VALUES ( dim_job[job_name] ), fact_ops_ticket_island[job_name] )
+)
+
+Context Open ITSM Tickets :=
+CALCULATE (
+    COUNTROWS ( fact_ops_ticket_island ),
+    fact_ops_ticket_island[status] IN { "OPEN", "IN_PROGRESS" },
+    TREATAS ( VALUES ( dim_job[job_name] ), fact_ops_ticket_island[job_name] )
+)
+
+-- ----------------------------------------------------------------------------
+-- 4. 7-Gate Tri-State Funnel & Disposition KPIs
+-- ----------------------------------------------------------------------------
+
+Candidate Jobs :=
+COUNTROWS ( fact_job_assessment )
+
+Ready to Decommission Jobs :=
+CALCULATE (
+    COUNTROWS ( fact_job_assessment ),
+    fact_job_assessment[overall_disposition] = "READY_TO_DECOMMISSION"
+)
+
+Hold Incomplete Evidence Jobs :=
+CALCULATE (
+    COUNTROWS ( fact_job_assessment ),
+    fact_job_assessment[overall_disposition] = "HOLD_INCOMPLETE_EVIDENCE"
+)
+
+Retain Jobs :=
+CALCULATE (
+    COUNTROWS ( fact_job_assessment ),
+    fact_job_assessment[overall_disposition] = "RETAIN"
+)
+
+Stalled Cyclic Review Jobs :=
+CALCULATE (
+    COUNTROWS ( fact_job_assessment ),
+    fact_job_assessment[overall_disposition] = "REVIEW_STALLED_CYCLIC"
+)
+
+Structural Endcap Ignored Jobs :=
+CALCULATE (
+    COUNTROWS ( fact_job_assessment ),
+    fact_job_assessment[overall_disposition] = "IGNORE_STRUCTURAL_ENDCAP"
+)
+
+G1 Pass Jobs := CALCULATE ( COUNTROWS ( fact_job_assessment ), fact_job_assessment[g1_zero_runs_400d] = "PASS" )
+G2 Pass Jobs := CALCULATE ( COUNTROWS ( fact_job_assessment ), fact_job_assessment[g2_all_dummy] = "PASS" )
+G3 Pass Jobs := CALCULATE ( COUNTROWS ( fact_job_assessment ), fact_job_assessment[g3_not_ordered_30d] = "PASS" )
+G4 Pass Jobs := CALCULATE ( COUNTROWS ( fact_job_assessment ), fact_job_assessment[g4_untouched_180d] = "PASS" )
+G5 Pass Jobs := CALCULATE ( COUNTROWS ( fact_job_assessment ), fact_job_assessment[g5_zero_downstream] = "PASS" )
+G5 Unknown Jobs := CALCULATE ( COUNTROWS ( fact_job_assessment ), fact_job_assessment[g5_zero_downstream] = "UNKNOWN" )
+G6 Pass Jobs := CALCULATE ( COUNTROWS ( fact_job_assessment ), fact_job_assessment[g6_not_protected] = "PASS" )
+G7 Pass Jobs := CALCULATE ( COUNTROWS ( fact_job_assessment ), fact_job_assessment[g7_owner_signoff] = "PASS" )
+G7 Unknown Jobs := CALCULATE ( COUNTROWS ( fact_job_assessment ), fact_job_assessment[g7_owner_signoff] = "UNKNOWN" )
+
+Ready to Decommission % :=
+DIVIDE ( [Ready to Decommission Jobs], [Candidate Jobs], 0 )

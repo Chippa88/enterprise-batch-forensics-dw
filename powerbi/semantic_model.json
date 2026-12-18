@@ -1,0 +1,168 @@
+{
+  "name": "Northstar_Batch_Modernization_Semantic_Model",
+  "compatibilityLevel": 1601,
+  "description": "Power BI star schema semantic model for Northstar Retail & Logistics batch modernization and 7-gate decommission assessment.",
+  "sourceCsvDirectory": "exports/powerbi/",
+  "tables": [
+    {
+      "name": "dim_job",
+      "role": "Dimension",
+      "grain": "1 row per logical job (env, data_center, folder, job_name)",
+      "primaryKey": "job_key"
+    },
+    {
+      "name": "bridge_jobdef",
+      "role": "Bridge",
+      "grain": "1 row per versioned jobdef_id -> nullable job_key (EXACT | UNIQUE_NAME_ORPHAN | UNMAPPED)",
+      "primaryKey": "jobdef_id"
+    },
+    {
+      "name": "dim_month",
+      "role": "Dimension",
+      "grain": "1 row per calendar month YYYY-MM with separate PROD and NONPROD complete-day coverage",
+      "primaryKey": "month_key"
+    },
+    {
+      "name": "dim_condition_coverage",
+      "role": "Dimension",
+      "grain": "1 row per data center with verified FULL condition dependency coverage",
+      "primaryKey": "data_center"
+    },
+    {
+      "name": "bridge_job_condition",
+      "role": "Bridge",
+      "grain": "1 row per directed producer -> consumer dependency edge",
+      "primaryKey": ["producer_job_key", "consumer_job_key", "condition_name"]
+    },
+    {
+      "name": "dim_erp_chain_map",
+      "role": "Dimension",
+      "grain": "1 row per logical job x ERP process chain (collapsed without instance duplication)",
+      "primaryKey": ["job_key", "process_chain_id"]
+    },
+    {
+      "name": "fact_job_activity_snapshot",
+      "role": "Fact",
+      "grain": "1 row per candidate logical job x snapshot_date",
+      "primaryKey": ["job_key", "snapshot_date"]
+    },
+    {
+      "name": "fact_job_run_monthly",
+      "role": "Fact",
+      "grain": "1 row per candidate logical job x calendar month (complete covered days only; 0 rows in NONE months)",
+      "primaryKey": ["job_key", "month_key"]
+    },
+    {
+      "name": "fact_job_assessment",
+      "role": "Fact",
+      "grain": "1 row per candidate logical job x rules_version",
+      "primaryKey": ["job_key", "rules_version"]
+    },
+    {
+      "name": "fact_ops_ticket_island",
+      "role": "DisconnectedContextIsland",
+      "grain": "1 row per ITSM ticket (name-only context island; intentionally disconnected from dim_job)",
+      "primaryKey": "ticket_id",
+      "disconnected": true,
+      "rationale": "ITSM tickets only carry free-text job_name without env/DC/folder keys. Accessed strictly via TREATAS for operational context; never joined directly to dim_job and never drives any gate verdict."
+    }
+  ],
+  "relationships": [
+    {
+      "name": "rel_bridge_job_condition_producer_active",
+      "fromTable": "bridge_job_condition",
+      "fromColumn": "producer_job_key",
+      "toTable": "dim_job",
+      "toColumn": "job_key",
+      "cardinality": "ManyToOne",
+      "crossFilteringBehavior": "OneDirection",
+      "isActive": true,
+      "notes": "Active relationship used for downstream consumer counts (G5)."
+    },
+    {
+      "name": "rel_bridge_job_condition_consumer_inactive",
+      "fromTable": "bridge_job_condition",
+      "fromColumn": "consumer_job_key",
+      "toTable": "dim_job",
+      "toColumn": "job_key",
+      "cardinality": "ManyToOne",
+      "crossFilteringBehavior": "OneDirection",
+      "isActive": false,
+      "notes": "Inactive relationship activated via USERELATIONSHIP() for upstream producer counts."
+    },
+    {
+      "name": "rel_bridge_jobdef_job",
+      "fromTable": "bridge_jobdef",
+      "fromColumn": "job_key",
+      "toTable": "dim_job",
+      "toColumn": "job_key",
+      "cardinality": "ManyToOne",
+      "crossFilteringBehavior": "OneDirection",
+      "isActive": true
+    },
+    {
+      "name": "rel_erp_chain_job",
+      "fromTable": "dim_erp_chain_map",
+      "fromColumn": "job_key",
+      "toTable": "dim_job",
+      "toColumn": "job_key",
+      "cardinality": "ManyToOne",
+      "crossFilteringBehavior": "OneDirection",
+      "isActive": true
+    },
+    {
+      "name": "rel_snapshot_job",
+      "fromTable": "fact_job_activity_snapshot",
+      "fromColumn": "job_key",
+      "toTable": "dim_job",
+      "toColumn": "job_key",
+      "cardinality": "OneToOne",
+      "crossFilteringBehavior": "OneDirection",
+      "isActive": true
+    },
+    {
+      "name": "rel_monthly_job",
+      "fromTable": "fact_job_run_monthly",
+      "fromColumn": "job_key",
+      "toTable": "dim_job",
+      "toColumn": "job_key",
+      "cardinality": "ManyToOne",
+      "crossFilteringBehavior": "OneDirection",
+      "isActive": true
+    },
+    {
+      "name": "rel_monthly_month",
+      "fromTable": "fact_job_run_monthly",
+      "fromColumn": "month_key",
+      "toTable": "dim_month",
+      "toColumn": "month_key",
+      "cardinality": "ManyToOne",
+      "crossFilteringBehavior": "OneDirection",
+      "isActive": true
+    },
+    {
+      "name": "rel_assessment_job",
+      "fromTable": "fact_job_assessment",
+      "fromColumn": "job_key",
+      "toTable": "dim_job",
+      "toColumn": "job_key",
+      "cardinality": "OneToOne",
+      "crossFilteringBehavior": "OneDirection",
+      "isActive": true
+    },
+    {
+      "name": "rel_job_condition_coverage",
+      "fromTable": "dim_job",
+      "fromColumn": "data_center",
+      "toTable": "dim_condition_coverage",
+      "toColumn": "data_center",
+      "cardinality": "ManyToOne",
+      "crossFilteringBehavior": "OneDirection",
+      "isActive": true,
+      "notes": "Sparse lookup: only FULL-coverage data centers exist in dim_condition_coverage."
+    }
+  ],
+  "disconnectedTables": [
+    "fact_ops_ticket_island"
+  ]
+}

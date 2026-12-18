@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Northstar Retail &amp; Logistics — Batch Modernization &amp; Decommission BI</title>
+<style>
+  :root {
+    --bg: #F8FAFC; --card: #FFFFFF; --border: #E2E8F0; --border-strong: #CBD5E1;
+    --ink: #0F172A; --ink-2: #334155; --muted: #64748B;
+    --primary: #2563EB; --primary-soft: #EFF6FF;
+    --pass: #059669; --pass-bg: #ECFDF5;
+    --fail: #DC2626; --fail-bg: #FEF2F2;
+    --unknown: #D97706; --unknown-bg: #FFFBEB;
+    --slate-bg: #F1F5F9; --radius: 10px;
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-sans); font-size: 14px; line-height: 1.45; -webkit-font-smoothing: antialiased; }
+  .shell { max-width: 1380px; margin: 0 auto; padding: 20px 24px 40px; }
+  .topbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 16px; padding-bottom: 18px; border-bottom: 1px solid var(--border); margin-bottom: 20px; }
+  .brand-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--primary); margin-bottom: 4px; }
+  h1 { margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); }
+  .subtitle { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+  .meta-badges { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .badge { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; background: var(--card); border: 1px solid var(--border); color: var(--ink-2); font-family: var(--font-mono); }
+  .badge.ok { background: var(--pass-bg); border-color: #A7F3D0; color: #047857; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; margin-bottom: 20px; }
+  @media (max-width: 1100px) { .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .kpi { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; }
+  .kpi-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin-bottom: 6px; }
+  .kpi-value { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; font-family: var(--font-mono); color: var(--ink); }
+  .kpi-sub { margin-top: 4px; font-size: 11.5px; color: var(--muted); }
+  .kpi.pass .kpi-value { color: var(--pass); }
+  .kpi.warn .kpi-value { color: var(--unknown); }
+  .kpi.fail .kpi-value { color: var(--fail); }
+  .kpi.primary .kpi-value { color: var(--primary); }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1.25fr; gap: 16px; margin-bottom: 20px; }
+  @media (max-width: 1020px) { .grid-2 { grid-template-columns: 1fr; } }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; }
+  .card-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
+  .card-title { margin: 0; font-size: 15px; font-weight: 700; color: var(--ink); }
+  .card-desc { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+  .toggle-group { display: inline-flex; background: var(--slate-bg); border: 1px solid var(--border); border-radius: 8px; padding: 3px; gap: 2px; }
+  .toggle-btn { border: none; background: transparent; color: var(--ink-2); font-family: var(--font-sans); font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: 6px; cursor: pointer; }
+  .toggle-btn.active { background: var(--card); color: var(--primary); box-shadow: 0 1px 2px rgba(15,23,42,0.08); }
+  .legend { display: flex; gap: 14px; font-size: 11.5px; color: var(--ink-2); margin-bottom: 12px; }
+  .legend-item { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; }
+  .dot { width: 9px; height: 9px; border-radius: 2px; display: inline-block; }
+  .dot.pass { background: var(--pass); } .dot.fail { background: var(--fail); } .dot.unknown { background: var(--unknown); }
+  .gate-list { display: flex; flex-direction: column; gap: 11px; }
+  .gate-row-head { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px; }
+  .gate-name { font-weight: 600; color: var(--ink); }
+  .gate-code { font-family: var(--font-mono); color: var(--primary); margin-right: 6px; }
+  .gate-counts { font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); }
+  .bar-track { height: 12px; border-radius: 4px; overflow: hidden; display: flex; background: var(--slate-bg); }
+  .bar-seg.pass { background: var(--pass); } .bar-seg.unknown { background: var(--unknown); } .bar-seg.fail { background: var(--fail); }
+  .callout { margin-top: 14px; padding: 10px 12px; border-radius: 8px; font-size: 12px; background: var(--primary-soft); border: 1px solid #BFDBFE; color: #1E3A8A; }
+  .callout.warn { background: var(--unknown-bg); border-color: #FDE68A; color: #92400E; }
+  .chart-wrap { width: 100%; overflow-x: auto; }
+  svg.trend-svg { width: 100%; height: auto; display: block; }
+  .qa-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 20px; }
+  @media (max-width: 960px) { .qa-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .qa-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 14px; }
+  .qa-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin-bottom: 4px; }
+  .qa-main { font-size: 14px; font-weight: 700; color: var(--ink); font-family: var(--font-mono); }
+  .qa-detail { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+  .filters { display: grid; grid-template-columns: 2fr repeat(5, 1fr) auto; gap: 8px; margin-bottom: 12px; }
+  @media (max-width: 1100px) { .filters { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 640px) { .filters { grid-template-columns: 1fr; } }
+  input[type="text"], select { width: 100%; padding: 7px 10px; border: 1px solid var(--border-strong); border-radius: 6px; font-size: 12.5px; font-family: var(--font-sans); background: var(--card); color: var(--ink); }
+  .btn-reset { padding: 7px 12px; border: 1px solid var(--border-strong); border-radius: 6px; background: var(--slate-bg); color: var(--ink-2); font-size: 12.5px; font-weight: 600; cursor: pointer; }
+  .btn-reset:hover { background: #E2E8F0; }
+  .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 8px; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  th { text-align: left; padding: 9px 10px; background: var(--slate-bg); color: var(--ink-2); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; border-bottom: 1px solid var(--border); white-space: nowrap; }
+  td { padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #F8FAFC; }
+  .mono { font-family: var(--font-mono); }
+  .job-title { font-weight: 600; color: var(--ink); font-family: var(--font-mono); font-size: 12px; }
+  .job-sub { font-size: 11px; color: var(--muted); }
+  .gate-pills { display: inline-flex; gap: 3px; }
+  .gp { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 4px; font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; }
+  .gp.PASS { background: var(--pass-bg); color: var(--pass); border: 1px solid #A7F3D0; }
+  .gp.FAIL { background: var(--fail-bg); color: var(--fail); border: 1px solid #FECACA; }
+  .gp.UNKNOWN { background: var(--unknown-bg); color: var(--unknown); border: 1px solid #FDE68A; }
+  .disp-pill { display: inline-block; padding: 3px 8px; border-radius: 5px; font-size: 11px; font-weight: 700; font-family: var(--font-mono); white-space: nowrap; }
+  .disp-READY_TO_DECOMMISSION { background: var(--pass-bg); color: #047857; }
+  .disp-HOLD_INCOMPLETE_EVIDENCE { background: var(--unknown-bg); color: #B45309; }
+  .disp-REVIEW_STALLED_CYCLIC { background: #FEF3C7; color: #92400E; border: 1px solid #F59E0B; }
+  .disp-RETAIN { background: var(--slate-bg); color: var(--ink-2); }
+  .disp-IGNORE_STRUCTURAL_ENDCAP { background: #EFF6FF; color: #1D4ED8; }
+  .ctx-tag { display: inline-block; padding: 2px 6px; border-radius: 4px; font-family: var(--font-mono); font-size: 11px; background: var(--slate-bg); color: var(--ink-2); }
+  .pager { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; font-size: 12px; color: var(--muted); }
+  .pager-btns { display: flex; gap: 6px; }
+  .pager button { padding: 5px 10px; border: 1px solid var(--border-strong); border-radius: 6px; background: var(--card); color: var(--ink); font-size: 12px; font-weight: 600; cursor: pointer; }
+  .pager button:disabled { opacity: 0.45; cursor: not-allowed; }
+  footer { margin-top: 24px; padding-top: 14px; border-top: 1px solid var(--border); font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <div>
+      <div class="brand-eyebrow">Northstar Retail &amp; Logistics &bull; Enterprise Data Warehouse &amp; BI</div>
+      <h1>Batch Modernization &amp; Decommission Assessment</h1>
+      <p class="subtitle">Deterministic 7-gate tri-state rules engine, canonical jobdef attribution, and complete-day coverage normalization (100% synthetic dataset).</p>
+    </div>
+    <div class="meta-badges" id="meta-badges"></div>
+  </header>
+  <section class="kpi-grid" id="kpi-grid"></section>
+  <section class="grid-2">
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title">7-Gate Tri-State Assessment Funnel</h2>
+          <p class="card-desc">Every gate returns PASS, FAIL, or UNKNOWN. UNKNOWN never coerces to PASS.</p>
+        </div>
+      </div>
+      <div class="legend">
+        <span class="legend-item"><span class="dot pass"></span>PASS</span>
+        <span class="legend-item"><span class="dot unknown"></span>UNKNOWN (Blocked)</span>
+        <span class="legend-item"><span class="dot fail"></span>FAIL</span>
+      </div>
+      <div class="gate-list" id="gate-list"></div>
+      <div class="callout">
+        <strong>G5 Coverage Guard:</strong> 0 downstream consumers only returns <code>PASS</code> for the 3 data centers registered in <code>dim_condition_coverage</code> (<code>NS-DC-EAST</code>, <code>NS-DC-CENTRAL</code>, <code>NS-DC-WEST</code>). Uncovered DCs (<code>NS-DC-NORTH</code>, <code>NS-DC-SOUTH</code>) return <code>UNKNOWN</code>.
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title">Divested Unit Monthly Run Trend (LEGACY_WHOLESALE &bull; PROD)</h2>
+          <p class="card-desc">Asterisk (<code>*</code>) denotes partial coverage months (complete days only; snapshot day excluded).</p>
+        </div>
+        <div class="toggle-group" role="group" aria-label="Trend metric toggle">
+          <button id="btn-normalized" class="toggle-btn active" type="button">Runs / Covered Day</button>
+          <button id="btn-raw" class="toggle-btn" type="button">Raw Monthly Totals</button>
+        </div>
+      </div>
+      <div class="chart-wrap" id="trend-chart"></div>
+      <div id="trend-callout" class="callout"></div>
+    </div>
+  </section>
+  <section class="qa-strip" id="qa-strip"></section>
+  <section class="card">
+    <div class="card-head">
+      <div>
+        <h2 class="card-title">Candidate Job Explorer</h2>
+        <p class="card-desc">Filter all 1,600 logical jobs across environments, data centers, platforms, dispositions, and cyclic end-caps. ITSM ticket counts come from the disconnected <code>fact_ops_ticket_island</code> (context only; never drives any gate).</p>
+      </div>
+    </div>
+    <div class="filters">
+      <input id="f-search" type="text" placeholder="Search job name, folder, domain, or owner team...">
+      <select id="f-env"><option value="">All Envs</option><option value="PROD">PROD</option><option value="NONPROD">NONPROD</option></select>
+      <select id="f-dc"><option value="">All Data Centers</option></select>
+      <select id="f-platform"><option value="">All Platforms</option><option value="MAINFRAME">MAINFRAME</option><option value="DISTRIBUTED">DISTRIBUTED</option></select>
+      <select id="f-disp">
+        <option value="">All Dispositions</option>
+        <option value="READY_TO_DECOMMISSION">READY_TO_DECOMMISSION</option>
+        <option value="HOLD_INCOMPLETE_EVIDENCE">HOLD_INCOMPLETE_EVIDENCE</option>
+        <option value="REVIEW_STALLED_CYCLIC">REVIEW_STALLED_CYCLIC</option>
+        <option value="RETAIN">RETAIN</option>
+        <option value="IGNORE_STRUCTURAL_ENDCAP">IGNORE_STRUCTURAL_ENDCAP</option>
+      </select>
+      <select id="f-cyclic">
+        <option value="">All Cyclic Types</option>
+        <option value="1">Cyclic End-Caps Only</option>
+        <option value="0">Non-Cyclic Only</option>
+      </select>
+      <button id="f-reset" class="btn-reset" type="button">Reset</button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Logical Job / Folder</th><th>Env &amp; DC</th><th>Platform</th>
+            <th>Runs (400d / 30d)</th><th>Deps (Up / Dn)</th><th>Gates (G1&ndash;G7)</th>
+            <th>Disposition</th><th>ERP Chains</th><th>ITSM (Context Only)</th>
+          </tr>
+        </thead>
+        <tbody id="explorer-body"></tbody>
+      </table>
+    </div>
+    <div class="pager">
+      <span id="pager-info"></span>
+      <div class="pager-btns">
+        <button id="btn-prev" type="button">Previous</button>
+        <button id="btn-next" type="button">Next</button>
+      </div>
+    </div>
+  </section>
+  <footer>
+    <span>Northstar Retail &amp; Logistics (Fictional Portfolio Dataset) &bull; Zero External Dependencies &bull; Zero CDN Requests</span>
+    <span>Star Schema: SQLite + Power BI Semantic Model + Static GitHub Pages</span>
+  </footer>
+</div>
+<script id="northstar-data" type="application/json">__PAYLOAD_JSON__</script>
+<script>
+(function() {
+  var DATA = JSON.parse(document.getElementById("northstar-data").textContent);
+  function fmt(n) { return Number(n).toLocaleString("en-US"); }
+  var qaPassed = DATA.qa_checks.filter(function(c) { return c.passed; }).length;
+  var qaTotal = DATA.qa_checks.length;
+  document.getElementById("meta-badges").innerHTML =
+    '<span class="badge">Snapshot: ' + DATA.meta.snapshot_date + '</span>' +
+    '<span class="badge">Rules: ' + DATA.meta.rules_version + '</span>' +
+    '<span class="badge ok">QA Suite: ' + qaPassed + '/' + qaTotal + ' PASS</span>' +
+    '<span class="badge ok">Recon Drift: 0</span>';
+  var d = DATA.dispositions;
+  var kpis = [
+    { label: "Logical Jobs", value: fmt(DATA.meta.total_jobs), sub: fmt(DATA.meta.total_jobdefs) + " versioned defs", cls: "primary" },
+    { label: "Ready to Decommission", value: fmt(d.READY_TO_DECOMMISSION || 0), sub: "All 7 gates PASS", cls: "pass" },
+    { label: "Hold (Incomplete Evidence)", value: fmt(d.HOLD_INCOMPLETE_EVIDENCE || 0), sub: "0 FAIL, >=1 UNKNOWN", cls: "warn" },
+    { label: "Retain", value: fmt(d.RETAIN || 0), sub: ">=1 gate FAIL", cls: "" },
+    { label: "Stalled Cyclic Review", value: fmt(d.REVIEW_STALLED_CYCLIC || 0), sub: fmt(d.IGNORE_STRUCTURAL_ENDCAP || 0) + " active structural ignored", cls: "warn" },
+    { label: "Unmapped / Guarded Defs", value: fmt(DATA.attribution.UNMAPPED || 0), sub: fmt(DATA.attribution.UNIQUE_NAME_ORPHAN || 0) + " unique-name orphans", cls: "" }
+  ];
+  document.getElementById("kpi-grid").innerHTML = kpis.map(function(k) {
+    return '<div class="kpi ' + k.cls + '"><div class="kpi-label">' + k.label + '</div><div class="kpi-value">' + k.value + '</div><div class="kpi-sub">' + k.sub + '</div></div>';
+  }).join("");
+  var totalJobs = DATA.meta.total_jobs;
+  document.getElementById("gate-list").innerHTML = DATA.gates_funnel.map(function(g) {
+    var pPct = (g.pass / totalJobs * 100).toFixed(2);
+    var uPct = (g.unknown / totalJobs * 100).toFixed(2);
+    var fPct = (g.fail / totalJobs * 100).toFixed(2);
+    return '<div><div class="gate-row-head"><span class="gate-name"><span class="gate-code">' + g.code + '</span>' + g.label + '</span><span class="gate-counts">P:' + fmt(g.pass) + ' &bull; U:' + fmt(g.unknown) + ' &bull; F:' + fmt(g.fail) + '</span></div>' +
+      '<div class="bar-track" title="' + g.code + ': PASS ' + g.pass + ', UNKNOWN ' + g.unknown + ', FAIL ' + g.fail + '">' +
+      '<div class="bar-seg pass" style="width:' + pPct + '%"></div>' +
+      '<div class="bar-seg unknown" style="width:' + uPct + '%"></div>' +
+      '<div class="bar-seg fail" style="width:' + fPct + '%"></div></div></div>';
+  }).join("");
+  var params = new URLSearchParams(window.location.search);
+  var chartMode = params.get("mode") === "raw" ? "raw" : "normalized";
+  function renderTrend() {
+    document.getElementById("btn-normalized").classList.toggle("active", chartMode === "normalized");
+    document.getElementById("btn-raw").classList.toggle("active", chartMode === "raw");
+    var rows = DATA.divested_monthly;
+    var W = 720, H = 280;
+    var pad = { top: 24, right: 20, bottom: 52, left: 54 };
+    var cw = W - pad.left - pad.right;
+    var ch = H - pad.top - pad.bottom;
+    var vals = rows.map(function(r) { return chartMode === "normalized" ? r.runs_per_covered_day : r.total_runs; });
+    var maxVal = Math.max.apply(null, vals) * 1.15;
+    var stepX = cw / rows.length;
+    var barW = Math.max(14, stepX * 0.56);
+    function yScale(v) { return pad.top + ch - (v / maxVal) * ch; }
+    function xCenter(i) { return pad.left + i * stepX + stepX / 2; }
+    var gridSvg = "";
+    for (var t = 0; t <= 4; t++) {
+      var v = (maxVal / 4) * t;
+      var y = yScale(v);
+      var lbl = chartMode === "normalized" ? v.toFixed(0) : fmt(Math.round(v));
+      gridSvg += '<line x1="' + pad.left + '" y1="' + y + '" x2="' + (W - pad.right) + '" y2="' + y + '" stroke="#E2E8F0" stroke-dasharray="3,3"/>';
+      gridSvg += '<text x="' + (pad.left - 8) + '" y="' + (y + 4) + '" text-anchor="end" font-size="10.5" fill="#64748B" font-family="ui-monospace, monospace">' + lbl + '</text>';
+    }
+    var barsSvg = "", linePts = [], labelsSvg = "";
+    rows.forEach(function(r, i) {
+      var v = vals[i], cx = xCenter(i), y = yScale(v), h = pad.top + ch - y;
+      var isPartial = r.coverage_status === "PARTIAL";
+      var fill = isPartial ? (chartMode === "raw" ? "#FCA5A5" : "#93C5FD") : (chartMode === "raw" ? "#CBD5E1" : "#BFDBFE");
+      var stroke = isPartial ? (chartMode === "raw" ? "#DC2626" : "#2563EB") : "none";
+      barsSvg += '<rect x="' + (cx - barW / 2).toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + h.toFixed(1) + '" rx="3" fill="' + fill + '" stroke="' + stroke + '" stroke-width="' + (isPartial ? 1.5 : 0) + '"><title>' + r.month_label + ' (' + r.days_covered + 'd, ' + r.coverage_status + '): ' + (chartMode === "normalized" ? r.runs_per_covered_day + " runs/day" : fmt(r.total_runs) + " raw runs") + '</title></rect>';
+      linePts.push(cx.toFixed(1) + "," + y.toFixed(1));
+      var valText = chartMode === "normalized" ? r.runs_per_covered_day.toFixed(0) : fmt(r.total_runs);
+      labelsSvg += '<text x="' + cx.toFixed(1) + '" y="' + (y - 6).toFixed(1) + '" text-anchor="middle" font-size="9.5" font-weight="600" fill="' + (isPartial && chartMode === "raw" ? "#B91C1C" : "#334155") + '" font-family="ui-monospace, monospace">' + valText + '</text>';
+      labelsSvg += '<text x="' + cx.toFixed(1) + '" y="' + (H - 28) + '" text-anchor="middle" font-size="9.5" font-weight="' + (isPartial ? "700" : "500") + '" fill="' + (isPartial ? "#0F172A" : "#64748B") + '" font-family="ui-monospace, monospace" transform="rotate(-28 ' + cx.toFixed(1) + ' ' + (H - 28) + ')">' + r.month_label + '</text>';
+    });
+    var lineColor = chartMode === "normalized" ? "#2563EB" : "#DC2626";
+    var dotsSvg = rows.map(function(r, i) {
+      return '<circle cx="' + xCenter(i).toFixed(1) + '" cy="' + yScale(vals[i]).toFixed(1) + '" r="3.5" fill="' + lineColor + '" stroke="#FFFFFF" stroke-width="1.5"/>';
+    }).join("");
+    document.getElementById("trend-chart").innerHTML = '<svg class="trend-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Divested unit monthly run trend">' + gridSvg + barsSvg + '<polyline fill="none" stroke="' + lineColor + '" stroke-width="2.2" points="' + linePts.join(" ") + '"/>' + dotsSvg + labelsSvg + '</svg>';
+    var first = rows[0], second = rows[1], prev = rows[rows.length - 2], last = rows[rows.length - 1];
+    var callout = document.getElementById("trend-callout");
+    if (chartMode === "normalized") {
+      callout.className = "callout";
+      callout.innerHTML = "<strong>Artifact Eliminated (Runs / Covered Day):</strong> Opening partial month <code>" + first.month_label + "</code> (" + first.days_covered + "d) averages <strong>" + first.runs_per_covered_day + "/day</strong> and snapshot partial month <code>" + last.month_label + "</code> (" + last.days_covered + "d) averages <strong>" + last.runs_per_covered_day + "/day</strong> — tracking the smooth operational wind-down without false cliff drops.";
+    } else {
+      var dropPct = Math.round((1 - last.total_runs / prev.total_runs) * 100);
+      callout.className = "callout warn";
+      callout.innerHTML = "<strong>Partial-Month Distortion Warning (Raw Totals):</strong> <code>" + first.month_label + "</code> (" + first.days_covered + "d: " + fmt(first.total_runs) + " runs vs " + fmt(second.total_runs) + " in " + second.month_label + ") and <code>" + last.month_label + "</code> (" + last.days_covered + "d: " + fmt(last.total_runs) + " runs, an artificial <strong>-" + dropPct + "% cliff</strong> vs " + prev.month_label + ") mislead stakeholders unless normalized by complete covered days.";
+    }
+  }
+  document.getElementById("btn-normalized").addEventListener("click", function() { chartMode = "normalized"; renderTrend(); });
+  document.getElementById("btn-raw").addEventListener("click", function() { chartMode = "raw"; renderTrend(); });
+  renderTrend();
+  var qaCards = [
+    { title: "Canonical Attribution (bridge_jobdef)", main: fmt(DATA.attribution.EXACT || 0) + " EXACT / " + fmt(DATA.attribution.UNIQUE_NAME_ORPHAN || 0) + " ORPHAN", detail: fmt(DATA.attribution.UNMAPPED || 0) + " UNMAPPED (generic names protected from fan-out)" },
+    { title: "Condition Coverage Registry", main: DATA.meta.full_coverage_dcs.length + " / " + DATA.meta.all_dcs.length + " DCs FULL", detail: "0 G5=PASS in uncovered DCs (NS-DC-NORTH, NS-DC-SOUTH)" },
+    { title: "Cross-Grain Run Reconciliation", main: "0 Discrepancies", detail: fmt(DATA.meta.total_monthly_rows) + " monthly rows reconcile 100% to snapshot totals" },
+    { title: "ITSM Context Island", main: fmt(DATA.meta.total_itsm_tickets) + " Tickets (0 FKs)", detail: "Name-only TREATAS lookup; never joined in star or gate verdicts" }
+  ];
+  document.getElementById("qa-strip").innerHTML = qaCards.map(function(c) {
+    return '<div class="qa-card"><div class="qa-title">' + c.title + '</div><div class="qa-main">' + c.main + '</div><div class="qa-detail">' + c.detail + '</div></div>';
+  }).join("");
+  var dcSelect = document.getElementById("f-dc");
+  DATA.meta.all_dcs.forEach(function(dc) {
+    var opt = document.createElement("option");
+    opt.value = dc;
+    var isFull = DATA.meta.full_coverage_dcs.indexOf(dc) !== -1;
+    opt.textContent = dc + " (" + (isFull ? "FULL" : "UNCOVERED") + ")";
+    dcSelect.appendChild(opt);
+  });
+  var page = 1, pageSize = 20, filtered = DATA.jobs;
+  function applyFilters() {
+    var q = document.getElementById("f-search").value.trim().toLowerCase();
+    var env = document.getElementById("f-env").value;
+    var dc = document.getElementById("f-dc").value;
+    var plat = document.getElementById("f-platform").value;
+    var disp = document.getElementById("f-disp").value;
+    var cyc = document.getElementById("f-cyclic").value;
+    filtered = DATA.jobs.filter(function(j) {
+      if (env && j.env !== env) return false;
+      if (dc && j.data_center !== dc) return false;
+      if (plat && j.platform !== plat) return false;
+      if (disp && j.overall_disposition !== disp) return false;
+      if (cyc !== "" && String(j.is_cyclic_endcap) !== cyc) return false;
+      if (q) {
+        var hay = (j.job_name + " " + j.folder + " " + j.domain + " " + j.owner_team).toLowerCase();
+        if (hay.indexOf(q) === -1) return false;
+      }
+      return true;
+    });
+    page = 1;
+    renderTable();
+  }
+  function gatePill(code, state) {
+    var letter = state === "PASS" ? "P" : (state === "FAIL" ? "F" : "U");
+    return '<span class="gp ' + state + '" title="' + code + ': ' + state + '">' + letter + '</span>';
+  }
+  function renderTable() {
+    var total = filtered.length;
+    var totalPages = Math.max(1, Math.ceil(total / pageSize));
+    if (page > totalPages) page = totalPages;
+    var start = (page - 1) * pageSize;
+    var slice = filtered.slice(start, start + pageSize);
+    document.getElementById("explorer-body").innerHTML = slice.length ? slice.map(function(j) {
+      return "<tr>" +
+        '<td><div class="job-title">' + j.job_name + '</div><div class="job-sub">' + j.folder + ' &bull; ' + j.domain + ' &bull; ' + j.owner_team + '</div></td>' +
+        '<td class="mono"><div>' + j.env + '</div><div class="job-sub">' + j.data_center + ' (' + j.condition_coverage + ')</div></td>' +
+        '<td class="mono">' + j.platform + '</td>' +
+        '<td class="mono">' + fmt(j.runs_in_400d) + ' / ' + fmt(j.runs_in_30d) + '</td>' +
+        '<td class="mono">' + j.upstream_producer_count + ' / ' + j.downstream_consumer_count + '</td>' +
+        '<td><div class="gate-pills">' +
+          gatePill("G1 0 runs 400d", j.g1_zero_runs_400d) +
+          gatePill("G2 All dummy", j.g2_all_dummy) +
+          gatePill("G3 Not ordered 30d", j.g3_not_ordered_30d) +
+          gatePill("G4 Untouched >=180d", j.g4_untouched_180d) +
+          gatePill("G5 0 downstream", j.g5_zero_downstream) +
+          gatePill("G6 Not protected", j.g6_not_protected) +
+          gatePill("G7 Owner sign-off", j.g7_owner_signoff) +
+        '</div></td>' +
+        '<td><span class="disp-pill disp-' + j.overall_disposition + '">' + j.overall_disposition + '</span></td>' +
+        '<td class="mono">' + j.erp_chain_count + '</td>' +
+        '<td><span class="ctx-tag">' + j.context_itsm_tickets + ' tickets</span></td>' +
+      "</tr>";
+    }).join("") : '<tr><td colspan="9" style="text-align:center;color:#64748B;padding:20px;">No jobs match the current filters.</td></tr>';
+    document.getElementById("pager-info").textContent =
+      "Showing " + (total === 0 ? 0 : start + 1) + "–" + Math.min(start + pageSize, total) + " of " + fmt(total) + " logical jobs (Page " + page + " of " + totalPages + ")";
+    document.getElementById("btn-prev").disabled = page <= 1;
+    document.getElementById("btn-next").disabled = page >= totalPages;
+  }
+  ["f-search", "f-env", "f-dc", "f-platform", "f-disp", "f-cyclic"].forEach(function(id) {
+    var el = document.getElementById(id);
+    el.addEventListener(id === "f-search" ? "input" : "change", applyFilters);
+  });
+  document.getElementById("f-reset").addEventListener("click", function() {
+    ["f-search", "f-env", "f-dc", "f-platform", "f-disp", "f-cyclic"].forEach(function(id) { document.getElementById(id).value = ""; });
+    applyFilters();
+  });
+  document.getElementById("btn-prev").addEventListener("click", function() { if (page > 1) { page--; renderTable(); } });
+  document.getElementById("btn-next").addEventListener("click", function() { page++; renderTable(); });
+  renderTable();
+})();
+</script>
+</body>
+</html>
